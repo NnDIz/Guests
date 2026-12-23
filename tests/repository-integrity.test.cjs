@@ -96,7 +96,7 @@ test('mobile game controls and viewport adaptation are wired', () => {
     assert.match(controls, /flashlightOn = true/);
     assert.match(read('mobile.css'), /orientation:portrait/);
     assert.match(read('mobile.css'), /ПОВЕРНИТЕ ТЕЛЕФОН/);
-    assert.match(read('mobile.css'), /\.game-wrapper \\{ display:none !important; \\}/);
+    assert.match(read('mobile.css'), /\.game-wrapper\s*\{\s*display:\s*none\s*!important;\s*\}/);
     assert.match(read('mobile.css'), /orientation:landscape/);
     assert.match(read('MainMenu_style.css'), /max-width: 600px/);
     const menu = read('mainMenu.html');
