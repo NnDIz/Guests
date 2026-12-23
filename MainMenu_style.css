@@ -139,9 +139,24 @@ h1 em { color: #bd7062; font-style: normal; }
     linear-gradient(90deg, #111615 0%, #242724 17%, #171a19 50%, #0c0e0e 100%);
 }
 .hall-light {
-  position: absolute; top: -10%; left: 35%; width: 34%; height: 58%;
-  background: radial-gradient(ellipse, rgba(190,157,111,.23), transparent 68%);
-  filter: blur(12px);
+  position: absolute; z-index: 1; top: 5%; left: 48%; width: 13%; height: 28%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,218,153,.22), rgba(191,137,77,.09) 28%, transparent 76%);
+  filter: blur(8px); pointer-events:none;
+}
+.ceiling-lamp {
+  position:absolute; z-index:2; top:7%; left:53%; width:10px; height:23px;
+  transform:translateX(-50%); border-radius:0 0 5px 5px;
+  background:linear-gradient(90deg,#28231c,#8b795f 48%,#211d18);
+  box-shadow:0 0 5px rgba(255,208,137,.16);
+}
+.ceiling-lamp::before {
+  content:""; position:absolute; left:50%; top:-15px; width:1px; height:15px;
+  background:#514638; transform:translateX(-50%);
+}
+.ceiling-lamp span {
+  position:absolute; left:50%; bottom:-3px; width:14px; height:5px;
+  border-radius:50%; transform:translateX(-50%);
+  background:#f0c98e; box-shadow:0 0 8px 3px rgba(242,190,117,.28),0 0 24px 8px rgba(190,137,77,.12);
 }
 .hall-frame {
   position: absolute; top: 12%; left: 27%; width: 48%; height: 66%;
@@ -243,4 +258,21 @@ h1 em { color: #bd7062; font-style: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+
+/* On touch phones, portrait is an intentional orientation gate, not a squeezed menu. */
+.portrait-rotate { display:none; }
+@media (pointer:coarse) and (orientation:portrait) {
+  body { overflow:hidden; }
+  .menu-shell { display:none; }
+  .portrait-rotate {
+    position:fixed; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:20px; padding:28px;
+    text-align:center; color:#e9e1d6; background:
+      radial-gradient(ellipse at 50% 42%,#241715 0%,#090909 70%);
+    font-family:"Courier New",monospace; letter-spacing:.12em;
+  }
+  .rotate-symbol { font-size:42px; color:#c58b69; text-shadow:0 0 18px rgba(197,139,105,.25); }
+  .portrait-rotate strong { font-size:clamp(17px,5vw,24px); line-height:1.7; }
+  .portrait-rotate small { max-width:280px; color:#8d8982; font-size:11px; line-height:1.7; letter-spacing:.04em; }
 }
