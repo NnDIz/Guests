@@ -6,7 +6,8 @@ A 2D pixel-art survival horror game: продержись 10 минут, пок�
 
 ## Features currently present in the source
 
-- Дом с несколькими комнатами и интерактивной мебелью.
+- Дом с несколькими комнатами, дополнительным процедурным декором и следами повседневной жизни.
+- Семь автономных аварийных ламп: включаются рядом клавишей E, имеют ограниченный заряд и отпугивают гостей в небольшой зоне света.
 - Пролог с сообщением от мамы и поиском фонарика.
 - Фонарик с направленным светом, нагревом и охлаждением.
 - Шкала рассудка и эффекты низкого рассудка.
@@ -32,6 +33,7 @@ Open `http://localhost:8000` in a desktop browser.
 - **Space** — cool the overheated flashlight (press repeatedly as prompted).
 - **Esc** — pause.
 - **M** — toggle sound.
+- **E** — switch a nearby emergency lamp on/off (limited battery, roughly 83 seconds per lamp).
 - **Enter** — restart after the ending screen.
 
 The current control scheme is keyboard and mouse. Mobile layout is being improved, but touch controls are not yet implemented.
@@ -43,6 +45,7 @@ The current control scheme is keyboard and mouse. Mobile layout is being improve
 - `game.html` / `game_css.css` — game shell and HUD.
 - `game-config.js` — game state, constants, and sprite loading.
 - `game-rooms.js` — room layouts.
+- `game-environment.js` — room dressing, emergency battery lamps, light-safe zones and interaction hints.
 - `game-audio.js` — sound manager.
 - `game-logic.js` — player, prologue, flashlight and gameplay logic.
 - `game-core.js` — game loop, darkness, timer, pause and ending.

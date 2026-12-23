@@ -72,9 +72,18 @@ function updateGhosts() {
             const d = Math.hypot(g.x - o.x, g.y - o.y);
             if (o !== g && d > 0 && d < 50) { dx += (g.x - o.x) / d * 0.6; dy += (g.y - o.y) / d * 0.6; }
         }
+        // Заряженные аварийные лампы образуют небольшие зоны, в которые гости неохотно входят.
+        const shelter = activeHouseLightAt(g.x, g.y);
+        if (shelter) {
+            const awayX = g.x - shelter.x, awayY = g.y - shelter.y;
+            const awayLength = Math.hypot(awayX, awayY) || 1;
+            const pressure = 1.15 * (1 - awayLength / shelter.radius);
+            dx += awayX / awayLength * pressure;
+            dy += awayY / awayLength * pressure;
+        }
         g.x += dx; g.y += dy;
 
-        if (Math.hypot(g.x - px, g.y - py) < g.size / 2 + player.size && performance.now() > (window.safeUntil || 0)) {
+        if (!isPositionInSafeLight(px, py) && Math.hypot(g.x - px, g.y - py) < g.size / 2 + player.size && performance.now() > (window.safeUntil || 0)) {
             window.safeUntil = performance.now() + 1500;
             sanity -= g.touchDamage;
             applySlowEffect(g.type);

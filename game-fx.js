@@ -27,11 +27,10 @@ function drawRoom(name) {
     const r = rooms[name];
     ctx.fillStyle = name === 'bathroom' || name === 'kitchen' ? tile : wood;
     ctx.fillRect(r.x, r.y, r.width, r.height);
+    drawHouseBase(name);
     ctx.save();
     ctx.shadowColor = '#000d'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8;
-    for (const w of r.walls) {
-        ctx.fillStyle = '#4b4238'; ctx.fillRect(w.x, w.y, w.w, w.h);
-    }
+    r.walls.forEach((wall, index) => drawHouseWallSegment(wall, index));
     for (const f of r.furniture || []) {
         const s = furnitureSprites[f.sprite];
         if (!s?.complete || !s.naturalWidth) continue;
@@ -43,6 +42,7 @@ function drawRoom(name) {
         ctx.restore();
     }
     ctx.restore();
+    drawHouseDecor(name);
 }
 
 function drawPlayer() {
@@ -133,7 +133,17 @@ function drawDarkness() {
             warm.addColorStop(0, 'rgba(255,190,100,0.16)'); warm.addColorStop(1, '#0000');
             ctx.fillStyle = warm; ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
         }
+        drawHouseLighting(dctx);
         ctx.drawImage(dark, 0, 0);
+        for (const lamp of HOUSE_LIGHTS) {
+            if (!lamp.enabled || lamp.battery <= 0) continue;
+            const lx = lamp.x + camera.x, ly = lamp.y + camera.y;
+            const warm = ctx.createRadialGradient(lx, ly, 0, lx, ly, lamp.radius);
+            warm.addColorStop(0, 'rgba(255,194,120,0.16)');
+            warm.addColorStop(0.55, 'rgba(255,174,104,0.07)');
+            warm.addColorStop(1, 'rgba(255,160,90,0)');
+            ctx.fillStyle = warm; ctx.fillRect(lx - lamp.radius, ly - lamp.radius, lamp.radius * 2, lamp.radius * 2);
+        }
         ctx.save();
         ctx.shadowBlur = 10;
         for (const g of enemies) {

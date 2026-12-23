@@ -78,7 +78,7 @@ function drawDarkness() {
 }
 
 function update() {
-    movePlayer(); updatePlayerDirection(); updateBlink();
+    movePlayer(); updatePlayerDirection(); updateBlink(); updateHouseEnvironment();
     if (prologueActive) updatePrologue();
     if (gameStarted) {
         ticks++;
@@ -104,6 +104,7 @@ function render() {
     drawPlayer();
     ctx.restore();
     drawDarkness();
+    drawHouseInteractionHint();
     if (damageFlashTimer > 0) {
         ctx.fillStyle = `rgba(139,0,0,${damageFlashTimer / 40})`;
         ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
