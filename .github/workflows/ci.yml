@@ -1,0 +1,32 @@
+name: Guests CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check game JavaScript syntax
+        run: |
+          node --check game-config.js
+          node --check game-rooms.js
+          node --check game-audio.js
+          node --check game-logic.js
+          node --check game-core.js
+          node --check game-ai.js
+          node --check game-fx.js
+      - name: Verify local HTML assets
+        run: python3 scripts/check_web_assets.py
