@@ -94,7 +94,7 @@ test('mobile game controls and viewport adaptation are wired', () => {
     assert.match(controls, /pointercancel/);
     assert.match(controls, /flashlightOn = true/);
     assert.match(read('mobile.css'), /orientation:portrait/);
-    assert.match(read('mobile.css'), /ПОВЕРНИТЕ ТЕЛЕФОН/);
+    assert.match(read('mobile.css'), /ПОВЕРНИТЕ ЭКРАН/);
     assert.match(read('mobile.css'), /\.game-wrapper\s*\{\s*display:\s*none\s*!important;\s*\}/);
     assert.match(read('mobile.css'), /orientation:landscape/);
     const menuCss = read('MainMenu_style.css');
@@ -103,5 +103,8 @@ test('mobile game controls and viewport adaptation are wired', () => {
     const menu = read('mainMenu.html');
     assert.match(menu, /<a class="start-button" href="\.\/game\.html" id="start-game">/);
     assert.match(menu, /НАЧАТЬ ИГРУ/);
+    assert.match(menu, /portrait-rotate/);
+    assert.match(read('MainMenu_style.css'), /\.ceiling-lamp/);
+    assert.match(read('MainMenu_style.css'), /ПОВЕРНИТЕ ЭКРАН/);
     assert.match(read('game-logic.js'), /addEventListener\('pointerdown', startHandler/);
 });
