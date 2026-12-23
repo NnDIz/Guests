@@ -25,7 +25,7 @@ function showStartScreen() {
     
     startDiv.innerHTML = `
         <div style="font-size: 36px; margin-bottom: 50px; animation: pulse 2s infinite;">ПРОЛОГ</div>
-        <div style="font-size: 18px; margin-bottom: 30px; color: #ffff00;">НАЖМИТЕ ЛЮБУЮ КЛАВИШУ</div>
+        <div style="font-size: 18px; margin-bottom: 30px; color: #ffff00;">КОСНИТЕСЬ ЭКРАНА / НАЖМИТЕ ЛЮБУЮ КЛАВИШУ</div>
     `;
     
     document.body.appendChild(startDiv);
