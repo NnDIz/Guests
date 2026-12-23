@@ -73,6 +73,7 @@ test('house environment provides battery lamps and safe-light AI hooks', () => {
     assert.match(environment, /function toggleNearestHouseLight\(/);
     assert.match(environment, /function isPositionInSafeLight\(/);
     assert.match(environment, /function drawHouseDecor\(/);
+    assert.match(environment, /function drawHouseWallSegment\(/);
     assert.match(read('game-ai.js'), /activeHouseLightAt\(g\.x, g\.y\)/);
     assert.match(read('game-core.js'), /updateHouseEnvironment\(\)/);
 });
