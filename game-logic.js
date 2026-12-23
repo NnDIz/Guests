@@ -112,11 +112,25 @@ function showSMSMessage() {
             <span style="color: #ffffff; font-size: 18px; line-height: 1.5;">Сынок, мы с папой приедем через 10 минут. В нашем районе скоро отключат свет. У нас в гостиной на тумбочке лежит фонарик, он, конечно, довольно древний, но пока нас не будет, воспользуйся им, чтоб страшно не было.</span>
         </div>
         <div style="text-align: right; margin-top: 15px; font-size: 12px; color: #ffff00;">
-            [ ПРОБЕЛ ] чтобы закрыть
+            ${matchMedia('(pointer: coarse)').matches ? 'КОСНИТЕСЬ ЭКРАНА, ЧТОБЫ ПРОДОЛЖИТЬ' : '[ ПРОБЕЛ / ENTER ] чтобы закрыть'}
         </div>
     `;
     
     document.body.appendChild(smsDiv);
+    // On touchscreens the whole message is a continue target.
+    const closeSMS = (event) => {
+        if (event) { event.preventDefault(); event.stopPropagation(); }
+        if (!smsDiv.isConnected || prologueStage !== 'message') return;
+        smsDiv.remove();
+        prologueStage = 'flashlight';
+        showSpeech("Нужно взять фонарик...", 2000);
+        console.log('📱 Сообщение закрыто');
+    };
+    smsDiv.style.cursor = 'pointer';
+    smsDiv.style.touchAction = 'manipulation';
+    smsDiv.addEventListener('pointerup', closeSMS);
+    smsDiv.addEventListener('click', closeSMS);
+
     
     const style = document.createElement('style');
     style.textContent = `
@@ -2729,17 +2743,10 @@ window.addEventListener('keydown', (e) => {
     keys[key] = true;
     
     // Обработка сообщения в прологе
-    if (prologueActive && prologueStage === 'message' && (key === ' ' || key === 'space')) {
+    if (prologueActive && prologueStage === 'message' && (key === ' ' || key === 'space' || key === 'enter')) {
         e.preventDefault();
-        
         const sms = document.getElementById('sms-message');
-        if (sms) {
-            sms.remove();
-            console.log('📱 Сообщение закрыто');
-        }
-        
-        prologueStage = 'flashlight';
-        showSpeech("Нужно взять фонарик...", 2000);
+        if (sms) sms.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
     }
     
     // Блокируем стандартное поведение для клавиш движения
