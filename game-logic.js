@@ -2647,8 +2647,10 @@ function gameLoop() {
 
 //#region ЗАПУСК 
 window.addEventListener('load', async () => {
-    console.log('📦 Страница загружена, запускаем пролог');
-    showStartScreen();
+    console.log('📦 Страница загружена, подготавливаем игру');
+    // Finish asynchronous audio setup and world initialization before accepting
+    // the first tap. Otherwise an early mobile tap can start the prologue and
+    // then be overwritten by the remaining load handler.
     await AudioManager.init();
     if (typeof rooms === 'undefined') {
         console.error('❌ rooms не определен! Проверь game-rooms.js');
@@ -2682,7 +2684,9 @@ window.addEventListener('load', async () => {
     console.log('🎬 Пролог инициализирован, этап:', prologueStage);
     console.log('👤 Игрок на позиции:', player.x, player.y);
     console.log('📷 Камера на позиции:', camera.x, camera.y);
-    
+
+    // Show the start overlay only after all initialization is complete.
+    showStartScreen();
     gameLoop();
 });
 //#endregion
