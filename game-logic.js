@@ -89,14 +89,17 @@ function showSMSMessage() {
         bottom: 50px;
         left: 50%;
         transform: translateX(-50%);
-        width: 500px;
+        width: min(500px, calc(100vw - 32px));
+        box-sizing: border-box;
+        max-height: calc(100dvh - 32px);
+        overflow-y: auto;
         background: rgba(0, 30, 0, 0.98);
         border: 4px solid #00ff00;
         border-radius: 15px;
         padding: 20px 25px;
         font-family: 'Press Start 2P', monospace;
         color: #00ff00;
-        font-size: 16px;
+        font-size: clamp(11px, 2.5vw, 16px);
         z-index: 20000;
         box-shadow: 0 0 50px #00ff00;
         text-shadow: 0 0 5px #00ff00;
@@ -111,12 +114,32 @@ function showSMSMessage() {
         <div style="background: rgba(0, 20, 0, 0.9); padding: 20px; border-radius: 10px; border: 1px solid #00ff00;">
             <span style="color: #ffffff; font-size: 18px; line-height: 1.5;">Сынок, мы с папой приедем через 10 минут. В нашем районе скоро отключат свет. У нас в гостиной на тумбочке лежит фонарик, он, конечно, довольно древний, но пока нас не будет, воспользуйся им, чтоб страшно не было.</span>
         </div>
-        <div style="text-align: right; margin-top: 15px; font-size: 12px; color: #ffff00;">
-            [ ПРОБЕЛ ] чтобы закрыть
-        </div>
+        <button id="sms-continue" type="button" style="display:block;width:100%;box-sizing:border-box;margin-top:16px;padding:18px 12px;background:#062006;border:3px solid #00ff00;border-radius:8px;color:#ffff00;font-family:inherit;font-size:clamp(11px,2.8vw,16px);line-height:1.6;cursor:pointer;touch-action:manipulation;pointer-events:auto;position:relative;z-index:2;">
+            ${matchMedia('(pointer: coarse)').matches ? '▶ КОСНУТЬСЯ — ПРОДОЛЖИТЬ' : 'ПРОБЕЛ / ENTER — ПРОДОЛЖИТЬ'}
+        </button>
     `;
     
     document.body.appendChild(smsDiv);
+    // A dedicated, high-contrast button is the single touch/keyboard target.
+    const closeSMS = (event) => {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        if (!smsDiv.isConnected || prologueStage !== 'message') return;
+        smsDiv.remove();
+        prologueStage = 'flashlight';
+        showSpeech("Нужно взять фонарик...", 2000);
+        console.log('📱 Сообщение закрыто');
+    };
+    const continueButton = smsDiv.querySelector('#sms-continue');
+    continueButton.addEventListener('click', closeSMS);
+    continueButton.addEventListener('pointerup', (event) => {
+        // iOS Safari can deliver pointerup before synthesizing click.
+        if (event.pointerType === 'touch') closeSMS(event);
+    });
+    continueButton.addEventListener('touchend', closeSMS, { passive: false });
+
     
     const style = document.createElement('style');
     style.textContent = `
@@ -2647,8 +2670,10 @@ function gameLoop() {
 
 //#region ЗАПУСК 
 window.addEventListener('load', async () => {
-    console.log('📦 Страница загружена, запускаем пролог');
-    showStartScreen();
+    console.log('📦 Страница загружена, подготавливаем игру');
+    // Finish asynchronous audio setup and world initialization before accepting
+    // the first tap. Otherwise an early mobile tap can start the prologue and
+    // then be overwritten by the remaining load handler.
     await AudioManager.init();
     if (typeof rooms === 'undefined') {
         console.error('❌ rooms не определен! Проверь game-rooms.js');
@@ -2682,7 +2707,9 @@ window.addEventListener('load', async () => {
     console.log('🎬 Пролог инициализирован, этап:', prologueStage);
     console.log('👤 Игрок на позиции:', player.x, player.y);
     console.log('📷 Камера на позиции:', camera.x, camera.y);
-    
+
+    // Show the start overlay only after all initialization is complete.
+    showStartScreen();
     gameLoop();
 });
 //#endregion
@@ -2725,17 +2752,10 @@ window.addEventListener('keydown', (e) => {
     keys[key] = true;
     
     // Обработка сообщения в прологе
-    if (prologueActive && prologueStage === 'message' && (key === ' ' || key === 'space')) {
+    if (prologueActive && prologueStage === 'message' && (key === ' ' || key === 'space' || key === 'enter')) {
         e.preventDefault();
-        
         const sms = document.getElementById('sms-message');
-        if (sms) {
-            sms.remove();
-            console.log('📱 Сообщение закрыто');
-        }
-        
-        prologueStage = 'flashlight';
-        showSpeech("Нужно взять фонарик...", 2000);
+        if (sms) { const button = sms.querySelector('#sms-continue'); if (button) button.click(); }
     }
     
     // Блокируем стандартное поведение для клавиш движения

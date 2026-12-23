@@ -165,5 +165,6 @@ addEventListener('keydown', e => {
 addEventListener('load', () => {
     initFlashlight();
     const panel = document.getElementById('flashlight-container');
-    panel.innerHTML = panel.innerHTML.replace('ЛКМ - вкл/выкл', 'Держи ЛКМ');
+    // The flashlight HUD is optional in the current game shell.
+    if (panel) panel.innerHTML = panel.innerHTML.replace('ЛКМ - вкл/выкл', 'Держи ЛКМ');
 });

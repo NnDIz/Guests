@@ -2,6 +2,7 @@
 (() => {
     const isTouchDevice = () => window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
     if (!isTouchDevice()) return;
+    document.documentElement.classList.add('is-touch-device');
 
     const styleId = 'mobile-controls-style';
     if (document.getElementById(styleId)) return;
@@ -16,6 +17,7 @@
           <div class="mobile-stick-knob" id="mobile-stick-knob"></div>
         </div>
       </div>
+      <button class="mobile-fullscreen" id="mobile-fullscreen" type="button" aria-label="Полноэкранный режим" title="Полноэкранный режим">⛶</button>
       <div class="mobile-right">
         <button class="mobile-action mobile-flashlight" id="mobile-flashlight" type="button" aria-label="Удерживайте, чтобы включить фонарик">ФОНАРЬ</button>
         <button class="mobile-action mobile-interact" id="mobile-interact" type="button">ДЕЙСТВИЕ</button>
@@ -32,6 +34,7 @@
     const sprintButton = root.querySelector('#mobile-sprint');
     const interactButton = root.querySelector('#mobile-interact');
     const pauseButton = root.querySelector('#mobile-pause');
+    const fullscreenButton = root.querySelector('#mobile-fullscreen');
 
     let stickPointer = null;
     let axisX = 0;
@@ -53,13 +56,18 @@
         canvas.addEventListener('pointerdown', event => {
             if (event.pointerType !== 'touch') return;
             aimPointer = event.pointerId;
+            try { canvas.setPointerCapture(event.pointerId); } catch (_) {}
             aimAtPointer(event);
         });
         canvas.addEventListener('pointermove', event => {
             if (aimPointer === event.pointerId) aimAtPointer(event);
         });
         const releaseAim = event => {
-            if (aimPointer === event.pointerId) aimPointer = null;
+            if (aimPointer !== event.pointerId) return;
+            aimPointer = null;
+            try {
+                if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+            } catch (_) {}
         };
         canvas.addEventListener('pointerup', releaseAim);
         canvas.addEventListener('pointercancel', releaseAim);
@@ -191,6 +199,38 @@
         }
     });
     pauseButton.addEventListener('click', () => emitKey('Escape'));
+
+    // Android and iPad can enter element fullscreen. iPhone Safari currently
+    // does not expose Fullscreen API for ordinary page elements; explain the
+    // supported standalone-mode workaround instead of silently doing nothing.
+    fullscreenButton.addEventListener('click', async () => {
+        const target = document.documentElement;
+        const request = target.requestFullscreen || target.webkitRequestFullscreen;
+        if (request) {
+            try {
+                await request.call(target);
+                if (screen.orientation && screen.orientation.lock) {
+                    try { await screen.orientation.lock('landscape'); } catch (_) {}
+                }
+                fullscreenButton.classList.add('is-active');
+                return;
+            } catch (error) {
+                console.warn('Fullscreen request was rejected:', error);
+            }
+        }
+        let notice = document.getElementById('mobile-fullscreen-notice');
+        if (!notice) {
+            notice = document.createElement('div');
+            notice.id = 'mobile-fullscreen-notice';
+            notice.setAttribute('role', 'status');
+            notice.textContent = 'На iPhone откройте «Поделиться» в Safari → «На экран Домой», затем запускайте игру с новой иконки. Так игра откроется без панели браузера.';
+            document.body.appendChild(notice);
+            window.setTimeout(() => notice && notice.remove(), 6500);
+        }
+    });
+    document.addEventListener('fullscreenchange', () => {
+        fullscreenButton.classList.toggle('is-active', Boolean(document.fullscreenElement));
+    });
 
     window.addEventListener('blur', () => {
         axisX = axisY = 0;
