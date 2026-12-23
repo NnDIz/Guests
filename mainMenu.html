@@ -41,37 +41,30 @@
     (() => {
       const button = document.getElementById('start-game');
       if (!button) return;
-      let started = false;
 
-      const navigate = () => {
-        if (started) return;
-        started = true;
+      let navigationStarted = false;
+      const navigate = (event) => {
+        if (navigationStarted) return;
+        navigationStarted = true;
+        if (event) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
         button.disabled = true;
         button.setAttribute('aria-busy', 'true');
-        document.body.classList.add('is-leaving');
-        window.setTimeout(() => window.location.assign('game.html'), 180);
+        button.textContent = 'ЗАГРУЗКА…';
+        // Do not request fullscreen or orientation lock here: iOS Safari
+        // may reject either API. Starting the game must not depend on them.
+        window.location.href = new URL('game.html', window.location.href).href;
       };
 
-      button.addEventListener('click', () => {
-        // Orientation locking is supported only by some mobile browsers.
-        // On iOS the player can rotate manually; navigation must never depend on this API.
-        const orientation = screen.orientation;
-        const supportsLock = orientation && typeof orientation.lock === 'function';
-        const supportsFullscreen = typeof document.documentElement.requestFullscreen === 'function';
-
-        if (supportsLock && supportsFullscreen) {
-          let fullscreenRequest;
-          try { fullscreenRequest = document.documentElement.requestFullscreen(); }
-          catch (_) { navigate(); return; }
-          Promise.race([
-            Promise.resolve(fullscreenRequest)
-              .then(() => orientation.lock('landscape'))
-              .catch(() => undefined),
-            new Promise(resolve => window.setTimeout(resolve, 250))
-          ]).finally(navigate);
-          return;
-        }
-        navigate();
+      // pointerup is the primary path for touch screens; click remains as
+      // keyboard/mouse fallback. The guard prevents double navigation.
+      button.addEventListener('pointerup', navigate, { passive: false });
+      button.addEventListener('touchend', navigate, { passive: false });
+      button.addEventListener('click', navigate);
+      button.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') navigate(event);
       });
     })();
   </script>
