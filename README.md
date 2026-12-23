@@ -36,7 +36,7 @@ Open `http://localhost:8000` in a desktop browser.
 - **E** — switch a nearby emergency lamp on/off (limited battery, roughly 83 seconds per lamp).
 - **Enter** — restart after the ending screen.
 
-The current control scheme is keyboard and mouse. Mobile layout is being improved, but touch controls are not yet implemented.
+Desktop controls use keyboard and mouse. Phones and tablets use the touch controls described below.
 
 ## Project structure
 
@@ -56,3 +56,17 @@ The current control scheme is keyboard and mouse. Mobile layout is being improve
 ## Automated checks
 
 GitHub Actions checks JavaScript syntax, HTML script/style references, game script order, and existence of every configured audio and furniture image asset. These checks do not replace playtesting in desktop browsers at different resolutions.
+
+
+## Mobile support
+
+The game includes a touch-first control layer for phones and tablets:
+- Virtual analogue stick for movement, including diagonal movement.
+- Hold-to-run and hold-to-use-flashlight controls.
+- Context action button for house lights and prologue prompts.
+- Pause control, safe-area insets, and a landscape-only game view. Portrait mode displays a rotate-device screen.
+- The title-screen start button and the in-game prologue prompt accept touch input.
+- The title screen makes a best-effort request for the browser's landscape orientation lock. iOS Safari may not support this API; if the phone does not rotate, disable Orientation Lock in Control Center and rotate the device manually.
+- Responsive main menu and game HUD.
+
+Desktop keyboard and mouse controls remain available. Mobile controls are enabled on touch-capable devices and do not replace desktop input. Real-device testing on iOS Safari and Android Chrome is still required.

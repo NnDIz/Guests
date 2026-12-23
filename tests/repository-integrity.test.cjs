@@ -31,7 +31,8 @@ test('game script order preserves dependencies and overrides', () => {
         'game-environment.js',
         'game-core.js',
         'game-ai.js',
-        'game-fx.js'
+        'game-fx.js',
+        'mobile-controls.js'
     ]);
 });
 
@@ -76,4 +77,30 @@ test('house environment provides battery lamps and safe-light AI hooks', () => {
     assert.match(environment, /function drawHouseWallSegment\(/);
     assert.match(read('game-ai.js'), /activeHouseLightAt\(g\.x, g\.y\)/);
     assert.match(read('game-core.js'), /updateHouseEnvironment\(\)/);
+});
+
+
+test('mobile game controls and viewport adaptation are wired', () => {
+    const html = read('game.html');
+    assert.match(html, /viewport-fit=cover/);
+    assert.match(html, /href="mobile\.css"/);
+    assert.match(html, /src="mobile-controls\.js"/);
+    const controls = read('mobile-controls.js');
+    for (const id of ['mobile-stick', 'mobile-flashlight', 'mobile-interact', 'mobile-sprint', 'mobile-pause']) {
+        assert.match(controls, new RegExp(id));
+    }
+    assert.match(controls, /pointerdown/);
+    assert.match(controls, /aimAtPointer/);
+    assert.match(controls, /pointerType !== 'touch'/);
+    assert.match(controls, /pointercancel/);
+    assert.match(controls, /flashlightOn = true/);
+    assert.match(read('mobile.css'), /orientation:portrait/);
+    assert.match(read('mobile.css'), /ПОВЕРНИТЕ ТЕЛЕФОН/);
+    assert.match(read('mobile.css'), /\.game-wrapper\s*\{\s*display:\s*none\s*!important;\s*\}/);
+    assert.match(read('mobile.css'), /orientation:landscape/);
+    assert.match(read('MainMenu_style.css'), /max-width: 600px/);
+    const menu = read('mainMenu.html');
+    assert.match(menu, /addEventListener\('pointerup', startGame\)/);
+    assert.match(menu, /screen\.orientation\.lock\('landscape'\)/);
+    assert.match(read('game-logic.js'), /addEventListener\('pointerdown', startHandler/);
 });

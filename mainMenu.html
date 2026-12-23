@@ -30,15 +30,45 @@
         </div>
         
         <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', () => {
             const startButton = document.querySelector('.buttonMainMenu');
-            
-            if (startButton) {
-                startButton.addEventListener('click', function() {
-                    // Просто переходим в игру
-                    window.location.href = 'game.html';
-                });
-            }
+            if (!startButton) return;
+
+            let navigationStarted = false;
+            const startGame = (event) => {
+                if (navigationStarted) return;
+                if (event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                navigationStarted = true;
+                startButton.disabled = true;
+                startButton.setAttribute('aria-busy', 'true');
+
+                // Orientation lock is best-effort: iOS Safari may not support it.
+                // Never let an unsupported or stalled browser API block the game navigation.
+                const requestLandscape = async () => {
+                    try {
+                        if (screen.orientation && typeof screen.orientation.lock === 'function') {
+                            if (!document.fullscreenElement &&
+                                document.documentElement.requestFullscreen) {
+                                await document.documentElement.requestFullscreen();
+                            }
+                            await screen.orientation.lock('landscape');
+                        }
+                    } catch (_) {
+                        // The player can rotate the device manually when the browser blocks locking.
+                    }
+                };
+                Promise.race([
+                    requestLandscape(),
+                    new Promise(resolve => setTimeout(resolve, 700))
+                ]).finally(() => window.location.assign('game.html'));
+            };
+
+            startButton.addEventListener('pointerup', startGame);
+            startButton.addEventListener('click', startGame);
+            startButton.addEventListener('touchend', startGame, { passive: false });
         });
         </script>
     </body>

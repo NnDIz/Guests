@@ -1,0 +1,67 @@
+/* Touch-first controls and viewport behavior for mobile browsers. */
+#mobile-controls { display:none; }
+@media (pointer:coarse), (max-width: 850px) {
+  html, body { width:100%; height:100%; min-height:100%; overflow:hidden; overscroll-behavior:none; }
+  body { min-height:100svh; min-height:100dvh; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .game-wrapper {
+    width:min(100vw, 150dvh) !important;
+    height:auto !important;
+    max-height:100dvh;
+    aspect-ratio:3 / 2;
+    border-width:1px;
+    box-shadow:0 0 0 1px #180505, 0 0 18px rgba(139,0,0,.35);
+  }
+  .game-container, canvas { width:100%; height:100%; touch-action:none; }
+  canvas { image-rendering:pixelated; }
+  .ui-panel { top:6px; left:6px; max-width:52%; overflow:hidden; text-overflow:ellipsis; padding:6px 8px; font-size:clamp(7px, 1.65vw, 11px); }
+  .controls-hint { display:none !important; }
+  .sanity-container { position:absolute; top:7px; left:50%; width:30%; height:18px; border-width:1px; transform:translateX(-50%); }
+  .sanity-text { font-size:7px; letter-spacing:0; }
+  .timer-container { position:absolute; top:31px; left:50%; right:auto; padding:5px 8px; font-size:10px; border-width:1px; transform:translateX(-50%); }
+  #mobile-controls { display:block; position:fixed; inset:0; z-index:12000; pointer-events:none; font-family:Arial,sans-serif; touch-action:none; }
+  .mobile-left, .mobile-right { position:absolute; bottom:calc(14px + env(safe-area-inset-bottom)); pointer-events:none; }
+  .mobile-left { left:calc(14px + env(safe-area-inset-left)); }
+  .mobile-right { right:calc(14px + env(safe-area-inset-right)); display:grid; grid-template-columns:repeat(2,minmax(64px, 18vw)); gap:9px; align-items:end; }
+  .mobile-stick { width:clamp(104px, 25vw, 148px); height:clamp(104px, 25vw, 148px); border-radius:50%; background:rgba(9,13,16,.48); border:2px solid rgba(180,190,190,.42); box-shadow:inset 0 0 24px rgba(0,0,0,.7),0 0 16px rgba(0,0,0,.4); position:relative; pointer-events:auto; touch-action:none; }
+  .mobile-stick-ring { position:absolute; inset:18%; border:1px dashed rgba(220,225,225,.24); border-radius:50%; }
+  .mobile-stick-knob { position:absolute; left:50%; top:50%; width:40%; height:40%; transform:translate(-50%,-50%); border-radius:50%; background:linear-gradient(145deg,rgba(115,125,125,.9),rgba(30,35,38,.96)); border:2px solid rgba(220,225,225,.65); box-shadow:0 4px 12px #000; }
+  .mobile-action { min-height:48px; border:1px solid rgba(190,190,190,.55); border-radius:8px; color:#eee; background:rgba(15,12,12,.82); font-weight:800; font-size:clamp(9px,2.4vw,12px); letter-spacing:.3px; text-shadow:0 1px 3px #000; box-shadow:0 3px 12px rgba(0,0,0,.5); pointer-events:auto; touch-action:none; user-select:none; -webkit-user-select:none; }
+  .mobile-flashlight { border-color:#c4a95c; color:#ffe7a0; }
+  .mobile-interact { border-color:#719b71; color:#c8ffc8; }
+  .mobile-sprint { border-color:#8e7770; }
+  .mobile-pause { min-width:48px; font-size:18px; }
+  .mobile-action.is-active { background:rgba(104,72,24,.94); transform:translateY(1px); box-shadow:inset 0 0 12px rgba(255,220,120,.2); }
+  .mobile-rotate-hint { display:none; }
+  @media (orientation:portrait) {
+    .game-wrapper { display:none !important; }
+    #mobile-controls { display:none !important; }
+    body::before {
+      content:"ПОВЕРНИТЕ ТЕЛЕФОН\A\AИгра доступна только в горизонтальной ориентации";
+      white-space:pre-line;
+      position:fixed;
+      inset:0;
+      z-index:20000;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      text-align:center;
+      color:#eee4d8;
+      background:radial-gradient(ellipse at center, #211313 0%, #090606 72%);
+      font-family:Arial,sans-serif;
+      font-size:clamp(18px,5vw,25px);
+      font-weight:800;
+      line-height:1.7;
+      letter-spacing:1px;
+      text-shadow:0 2px 18px rgba(180,35,25,.45);
+    }
+  }
+  @media (orientation:landscape) and (max-height:520px) {
+    .game-wrapper { width:min(100vw,150dvh) !important; max-height:100dvh; }
+    .mobile-left, .mobile-right { bottom:calc(6px + env(safe-area-inset-bottom)); }
+    .mobile-stick { width:clamp(82px,20vh,112px); height:clamp(82px,20vh,112px); }
+    .mobile-right { grid-template-columns:repeat(2,minmax(58px,13vw)); gap:5px; }
+    .mobile-action { min-height:38px; font-size:9px; }
+  }
+}
+@media (prefers-reduced-motion:reduce) { .mobile-action { transition:none; } }
