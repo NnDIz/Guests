@@ -28,6 +28,7 @@ test('game script order preserves dependencies and overrides', () => {
         'game-rooms.js',
         'game-audio.js',
         'game-logic.js',
+        'game-environment.js',
         'game-core.js',
         'game-ai.js',
         'game-fx.js'
@@ -62,4 +63,16 @@ test('main menu declares Russian and responsive styles are present', () => {
     assert.match(read('mainMenu.html'), /<html lang="ru">/);
     assert.match(read('MainMenu_style.css'), /@media \(max-width: 850px\)/);
     assert.match(read('game_css.css'), /@media \(max-width: 850px\)/);
+});
+
+
+test('house environment provides battery lamps and safe-light AI hooks', () => {
+    const environment = read('game-environment.js');
+    assert.match(environment, /const HOUSE_LIGHTS = \[/);
+    assert.equal((environment.match(/id:'[^']+-lamp'/g) || []).length, 7);
+    assert.match(environment, /function toggleNearestHouseLight\(/);
+    assert.match(environment, /function isPositionInSafeLight\(/);
+    assert.match(environment, /function drawHouseDecor\(/);
+    assert.match(read('game-ai.js'), /activeHouseLightAt\(g\.x, g\.y\)/);
+    assert.match(read('game-core.js'), /updateHouseEnvironment\(\)/);
 });
