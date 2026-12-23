@@ -17,6 +17,7 @@ body {
 
 
 .MainMenu_Panel {
+    z-index: 1101;
     background-color: rgb(55, 0, 255);
     box-shadow: 0 0 50px rgb(5, 255, 255);
     width: 800px;
