@@ -161,6 +161,40 @@ function drawHouseLamp(lamp){
  ctx.restore();
 }
 
+
+function drawHouseWallSegment(w,index){
+ const horizontal=w.w>=w.h;
+ const gradient=ctx.createLinearGradient(w.x,w.y,horizontal?w.x:w.x+w.w,horizontal?w.y+w.h:w.y);
+ gradient.addColorStop(0,'#65584b');gradient.addColorStop(.28,'#4c4137');gradient.addColorStop(1,'#29231f');
+ ctx.fillStyle=gradient;ctx.fillRect(w.x,w.y,w.w,w.h);
+ ctx.save();ctx.beginPath();ctx.rect(w.x,w.y,w.w,w.h);ctx.clip();
+ const rand=houseRandom(Math.floor(Math.abs(w.x*13+w.y*7+w.w*3+w.h*11))+index*101);
+ ctx.globalAlpha=.16;
+ for(let i=0;i<Math.min(24,Math.floor((w.w*w.h)/8500)+4);i++){
+  const px=w.x+rand()*w.w,py=w.y+rand()*w.h;
+  ctx.fillStyle=rand()>.5?'#b8a18a':'#100d0b';
+  ctx.fillRect(px,py,1+rand()*5,1+rand()*3);
+ }
+ ctx.globalAlpha=1;
+ // Тонкая кромка и потемнение у пола.
+ ctx.fillStyle='rgba(12,9,7,.38)';
+ if(horizontal)ctx.fillRect(w.x,w.y+w.h-4,w.w,4);
+ else ctx.fillRect(w.x+w.w-4,w.y,4,w.h);
+ ctx.strokeStyle='rgba(190,164,132,.18)';ctx.lineWidth=1;
+ ctx.beginPath();
+ if(horizontal){ctx.moveTo(w.x,w.y+2);ctx.lineTo(w.x+w.w,w.y+2);}
+ else{ctx.moveTo(w.x+2,w.y);ctx.lineTo(w.x+2,w.y+w.h);}
+ ctx.stroke();
+ // Небольшие трещины штукатурки — редкие, а не равномерный декоративный узор.
+ if(rand()>.42){
+  const cx=w.x+rand()*w.w,cy=w.y+rand()*w.h;
+  ctx.strokeStyle='rgba(13,10,8,.42)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+(rand()-.5)*8,cy+4+rand()*8);
+  ctx.lineTo(cx+(rand()-.5)*13,cy+10+rand()*13);ctx.stroke();
+ }
+ ctx.restore();
+}
+
 function drawHouseBase(roomName){
  const room=rooms[roomName];if(!room)return;
  drawHouseWear(roomName,room);drawHouseTrim(room);
