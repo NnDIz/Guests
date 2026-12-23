@@ -72,16 +72,32 @@ function updateGhosts() {
             const d = Math.hypot(g.x - o.x, g.y - o.y);
             if (o !== g && d > 0 && d < 50) { dx += (g.x - o.x) / d * 0.6; dy += (g.y - o.y) / d * 0.6; }
         }
-        // Заряженные аварийные лампы образуют небольшие зоны, в которые гости неохотно входят.
-        const shelter = activeHouseLightAt(g.x, g.y);
-        if (shelter) {
-            const awayX = g.x - shelter.x, awayY = g.y - shelter.y;
-            const awayLength = Math.hypot(awayX, awayY) || 1;
-            const pressure = 1.15 * (1 - awayLength / shelter.radius);
-            dx += awayX / awayLength * pressure;
-            dy += awayY / awayLength * pressure;
+        // Включённые лампы создают защитные зоны: призраки чувствуют их заранее
+        // и отступают, а пересечь границу освещённой зоны не могут.
+        for (const lamp of HOUSE_LIGHTS) {
+            if (!lamp.enabled || lamp.battery <= 0) continue;
+            const lx = g.x - lamp.x, ly = g.y - lamp.y;
+            const lightDistance = Math.hypot(lx, ly) || 1;
+            const warningRadius = lamp.radius + 95;
+            if (lightDistance < warningRadius) {
+                const influence = (warningRadius - lightDistance) / 95;
+                const force = (g.speed * 1.9 + 1.2) * Math.min(1, influence);
+                dx += (lx / lightDistance) * force;
+                dy += (ly / lightDistance) * force;
+            }
         }
         g.x += dx; g.y += dy;
+
+        // Жёсткая граница не позволяет призраку просочиться в убежище за один кадр.
+        for (const lamp of HOUSE_LIGHTS) {
+            if (!lamp.enabled || lamp.battery <= 0) continue;
+            const lx = g.x - lamp.x, ly = g.y - lamp.y;
+            const lightDistance = Math.hypot(lx, ly) || 1;
+            if (lightDistance < lamp.radius + 3) {
+                g.x = lamp.x + (lx / lightDistance) * (lamp.radius + 3);
+                g.y = lamp.y + (ly / lightDistance) * (lamp.radius + 3);
+            }
+        }
 
         if (!isPositionInSafeLight(px, py) && Math.hypot(g.x - px, g.y - py) < g.size / 2 + player.size && performance.now() > (window.safeUntil || 0)) {
             window.safeUntil = performance.now() + 1500;
