@@ -3,70 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#090909">
+  <meta name="theme-color" content="#090a0b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="ГОСТИ — атмосферный 2D психологический хоррор.">
   <title>ГОСТИ — Психологический хоррор</title>
   <link rel="stylesheet" href="MainMenu_style.css">
 </head>
 <body>
   <main class="menu-shell">
-    <div class="menu-noise" aria-hidden="true"></div>
-    <div class="menu-scene" aria-hidden="true">
-      <div class="scene-window"><span class="window-glow"></span><span class="window-shadow"></span></div>
-      <div class="scene-floor"></div>
-      <div class="scene-door"><span></span></div>
-      <div class="scene-figure"></div>
-    </div>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
 
-    <section class="menu-content" aria-labelledby="game-title">
-      <div class="menu-kicker"><span class="kicker-line"></span> НЕ ВСЕ ДОМА ЖДУТ ТЕБЯ <span class="kicker-line"></span></div>
-      <div class="title-wrap">
-        <p class="title-overline">ИСТОРИЯ О ТОМ, КТО НЕ ДОЖДАЛСЯ</p>
-        <h1 id="game-title" class="game-title" data-text="ГОСТИ">ГОСТИ</h1>
-        <p class="title-subtitle">ДОМ НЕ ПУСТ. ОН ПРОСТО МОЛЧИТ.</p>
+    <header class="topbar">
+      <a class="wordmark" href="./mainMenu.html" aria-label="ГОСТИ — главное меню">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        <span>ГОСТИ</span>
+      </a>
+      <span class="topbar-note">ПСИХОЛОГИЧЕСКИЙ ХОРРОР</span>
+    </header>
+
+    <section class="hero" aria-labelledby="game-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> НЕКОТОРЫЕ ДВЕРИ ЛУЧШЕ НЕ ОТКРЫВАТЬ</p>
+        <h1 id="game-title">ОНИ УЖЕ<br><em>ВНУТРИ.</em></h1>
+        <p class="description">Дом кажется знакомым. Но с каждой минутой в нём становится всё меньше того, что можно объяснить.</p>
+
+        <a class="start-button" href="./game.html" id="start-game">
+          <span class="start-icon" aria-hidden="true">▶</span>
+          <span>НАЧАТЬ ИГРУ</span>
+          <span class="start-arrow" aria-hidden="true">↗</span>
+        </a>
+        <p class="start-hint">РЕКОМЕНДУЕМ ИГРАТЬ В НАУШНИКАХ</p>
       </div>
-      <button class="start-button" id="start-game" type="button">
-        <span class="button-mark" aria-hidden="true">▶</span>
-        <span>НАЧАТЬ ИГРУ</span>
-      </button>
-      <div class="menu-footer">
-        <span>2D ПСИХОЛОГИЧЕСКИЙ ХОРРОР</span>
-        <span class="footer-divider" aria-hidden="true"></span>
-        <span>ЛУЧШЕ ИГРАТЬ В НАУШНИКАХ</span>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-label">НЕ ОБОРАЧИВАЙСЯ</div>
+        <div class="hallway">
+          <div class="hall-light"></div>
+          <div class="hall-door door-left"><i></i></div>
+          <div class="hall-door door-right"><i></i></div>
+          <div class="hall-frame"></div>
+          <div class="hall-figure"><span></span></div>
+          <div class="hall-floor"></div>
+        </div>
+        <div class="art-caption"><span>01</span><span>ТИШИНА — ЭТО ТОЖЕ ЗВУК</span></div>
       </div>
     </section>
-    <div class="menu-vignette" aria-hidden="true"></div>
+
+    <footer class="footer">
+      <span>2D SURVIVAL HORROR</span>
+      <span class="footer-dot"></span>
+      <span>ОДИН ДОМ. НИ ОДНОЙ ГАРАНТИИ.</span>
+    </footer>
   </main>
-
-  <script>
-    (() => {
-      const button = document.getElementById('start-game');
-      if (!button) return;
-
-      let navigationStarted = false;
-      const navigate = (event) => {
-        if (navigationStarted) return;
-        navigationStarted = true;
-        if (event) {
-          event.preventDefault();
-          event.stopPropagation();
-        }
-        button.disabled = true;
-        button.setAttribute('aria-busy', 'true');
-        button.textContent = 'ЗАГРУЗКА…';
-        // Do not request fullscreen or orientation lock here: iOS Safari
-        // may reject either API. Starting the game must not depend on them.
-        window.location.href = new URL('game.html', window.location.href).href;
-      };
-
-      // pointerup is the primary path for touch screens; click remains as
-      // keyboard/mouse fallback. The guard prevents double navigation.
-      button.addEventListener('pointerup', navigate, { passive: false });
-      button.addEventListener('touchend', navigate, { passive: false });
-      button.addEventListener('click', navigate);
-      button.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') navigate(event);
-      });
-    })();
-  </script>
 </body>
 </html>
