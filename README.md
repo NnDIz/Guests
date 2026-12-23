@@ -56,3 +56,15 @@ The current control scheme is keyboard and mouse. Mobile layout is being improve
 ## Automated checks
 
 GitHub Actions checks JavaScript syntax, HTML script/style references, game script order, and existence of every configured audio and furniture image asset. These checks do not replace playtesting in desktop browsers at different resolutions.
+
+
+## Mobile support
+
+The game includes a touch-first control layer for phones and tablets:
+- Virtual analogue stick for movement, including diagonal movement.
+- Hold-to-run and hold-to-use-flashlight controls.
+- Context action button for house lights and prologue prompts.
+- Pause control, safe-area insets, portrait fallback layout, and landscape-first presentation.
+- Responsive main menu and game HUD.
+
+Desktop keyboard and mouse controls remain available. Mobile controls are enabled on touch-capable devices and do not replace desktop input.
