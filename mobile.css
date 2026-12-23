@@ -36,7 +36,7 @@
     .game-wrapper { display:none !important; }
     #mobile-controls { display:none !important; }
     body::before {
-      content:"ПОВЕРНИТЕ ТЕЛЕФОН\\A\\AИгра доступна только в горизонтальной ориентации";
+      content:"ПОВЕРНИТЕ ТЕЛЕФОН\A\AИгра доступна только в горизонтальной ориентации";
       white-space:pre-line;
       position:fixed;
       inset:0;
