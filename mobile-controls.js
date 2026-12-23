@@ -53,13 +53,18 @@
         canvas.addEventListener('pointerdown', event => {
             if (event.pointerType !== 'touch') return;
             aimPointer = event.pointerId;
+            try { canvas.setPointerCapture(event.pointerId); } catch (_) {}
             aimAtPointer(event);
         });
         canvas.addEventListener('pointermove', event => {
             if (aimPointer === event.pointerId) aimAtPointer(event);
         });
         const releaseAim = event => {
-            if (aimPointer === event.pointerId) aimPointer = null;
+            if (aimPointer !== event.pointerId) return;
+            aimPointer = null;
+            try {
+                if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+            } catch (_) {}
         };
         canvas.addEventListener('pointerup', releaseAim);
         canvas.addEventListener('pointercancel', releaseAim);
