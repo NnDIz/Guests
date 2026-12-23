@@ -1,9 +1,10 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const path = require('node:path');
 
-const read = (file) => fs.readFileSync(file, 'utf8');
-const exists = (file) => fs.existsSync(file);
+const read = (file) => fs.readFileSync(path.join(process.cwd(), file), 'utf8');
+const exists = (file) => fs.existsSync(path.join(process.cwd(), file));
 
 test('HTML entry points reference existing local scripts and styles', () => {
     for (const htmlFile of ['index.html', 'mainMenu.html', 'game.html']) {
@@ -22,7 +23,15 @@ test('HTML entry points reference existing local scripts and styles', () => {
 test('game script order preserves dependencies and overrides', () => {
     const html = read('game.html');
     const scripts = [...html.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map((match) => match[1]);
-    assert.deepEqual(scripts, ['game-config.js', 'game-rooms.js', 'game-audio.js', 'game-logic.js', 'game-core.js', 'game-ai.js', 'game-fx.js']);
+    assert.deepEqual(scripts, [
+        'game-config.js',
+        'game-rooms.js',
+        'game-audio.js',
+        'game-logic.js',
+        'game-core.js',
+        'game-ai.js',
+        'game-fx.js'
+    ]);
 });
 
 test('all configured audio and furniture assets exist', () => {
@@ -34,9 +43,13 @@ test('all configured audio and furniture assets exist', () => {
     const config = read('game-config.js');
     const base = config.match(/const basePath\s*=\s*["']([^"']+)["']/);
     assert.ok(base, 'Furniture base path must exist');
-    const furniture = [...config.matchAll(/\.src\s*=\s*basePath\s*\+\s*["']([^"']+)["']/g)].map((match) => base[1] + match[1]);
-    const direct = [...config.matchAll(/\.src\s*=\s*["']((?:Sprites|Sounds)\/[^"']+)["']/g)].map((match) => match[1]);
-    for (const asset of [...furniture, ...direct]) assert.ok(exists(asset), `Missing image asset: ${asset}`);
+    const furniture = [...config.matchAll(/\.src\s*=\s*basePath\s*\+\s*["']([^"']+)["']/g)]
+        .map((match) => base[1] + match[1]);
+    const direct = [...config.matchAll(/\.src\s*=\s*["']((?:Sprites|Sounds)\/[^"']+)["']/g)]
+        .map((match) => match[1]);
+    for (const asset of [...furniture, ...direct]) {
+        assert.ok(exists(asset), `Missing image asset: ${asset}`);
+    }
 });
 
 test('flashlight shake effect is registered and loaded', () => {
