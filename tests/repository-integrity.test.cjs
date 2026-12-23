@@ -99,4 +99,8 @@ test('mobile game controls and viewport adaptation are wired', () => {
     assert.match(read('mobile.css'), /\.game-wrapper \\{ display:none !important; \\}/);
     assert.match(read('mobile.css'), /orientation:landscape/);
     assert.match(read('MainMenu_style.css'), /max-width: 600px/);
+    const menu = read('mainMenu.html');
+    assert.match(menu, /addEventListener\('pointerup', startGame\)/);
+    assert.match(menu, /screen\.orientation\.lock\('landscape'\)/);
+    assert.match(read('game-logic.js'), /addEventListener\('pointerdown', startHandler/);
 });
