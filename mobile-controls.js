@@ -44,8 +44,9 @@
     };
 
     const emitKey = (key) => {
-        window.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
-        window.dispatchEvent(new KeyboardEvent('keyup', { key, bubbles: true }));
+        const code = key === 'e' ? 'KeyE' : key === 'Escape' ? 'Escape' : key === ' ' ? 'Space' : '';
+        window.dispatchEvent(new KeyboardEvent('keydown', { key, code, bubbles: true, cancelable: true }));
+        window.dispatchEvent(new KeyboardEvent('keyup', { key, code, bubbles: true, cancelable: true }));
     };
 
     const updateAim = () => {
