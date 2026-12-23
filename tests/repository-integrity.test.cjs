@@ -62,10 +62,10 @@ test('flashlight shake effect is registered and loaded', () => {
 
 test('main menu declares Russian and responsive styles are present', () => {
     assert.match(read('mainMenu.html'), /<html lang="ru">/);
-    assert.match(read('MainMenu_style.css'), /@media \(max-width: 850px\)/);
+    assert.match(read('MainMenu_style.css'), /@media \(max-width: 700px\)/);
+    assert.match(read('MainMenu_style.css'), /orientation: landscape/);
     assert.match(read('game_css.css'), /@media \(max-width: 850px\)/);
 });
-
 
 test('house environment provides battery lamps and safe-light AI hooks', () => {
     const environment = read('game-environment.js');
@@ -78,7 +78,6 @@ test('house environment provides battery lamps and safe-light AI hooks', () => {
     assert.match(read('game-ai.js'), /activeHouseLightAt\(g\.x, g\.y\)/);
     assert.match(read('game-core.js'), /updateHouseEnvironment\(\)/);
 });
-
 
 test('mobile game controls and viewport adaptation are wired', () => {
     const html = read('game.html');
@@ -98,9 +97,11 @@ test('mobile game controls and viewport adaptation are wired', () => {
     assert.match(read('mobile.css'), /ПОВЕРНИТЕ ТЕЛЕФОН/);
     assert.match(read('mobile.css'), /\.game-wrapper\s*\{\s*display:\s*none\s*!important;\s*\}/);
     assert.match(read('mobile.css'), /orientation:landscape/);
-    assert.match(read('MainMenu_style.css'), /max-width: 600px/);
+    const menuCss = read('MainMenu_style.css');
+    assert.match(menuCss, /max-width: 700px/);
+    assert.match(menuCss, /max-width: 700px\) and \(orientation: landscape\)/);
     const menu = read('mainMenu.html');
-    assert.match(menu, /addEventListener\('pointerup', startGame\)/);
-    assert.match(menu, /screen\.orientation\.lock\('landscape'\)/);
+    assert.match(menu, /<a class="start-button" href="\.\/game\.html" id="start-game">/);
+    assert.match(menu, /НАЧАТЬ ИГРУ/);
     assert.match(read('game-logic.js'), /addEventListener\('pointerdown', startHandler/);
 });
