@@ -88,14 +88,15 @@ test('mobile game controls and viewport adaptation are wired', () => {
     assert.match(html, /href="mobile\.css"/);
     assert.match(html, /src="mobile-controls\.js"/);
     const controls = read('mobile-controls.js');
-    for (const id of ['mobile-stick', 'mobile-flashlight', 'mobile-interact', 'mobile-sprint', 'mobile-pause']) {
+    for (const id of ['mobile-stick', 'mobile-interact', 'mobile-pause', 'mobile-fullscreen']) {
         assert.match(controls, new RegExp(id));
     }
     assert.match(controls, /pointerdown/);
     assert.match(controls, /aimAtPointer/);
     assert.match(controls, /pointerType !== 'touch'/);
     assert.match(controls, /pointercancel/);
-    assert.match(controls, /flashlightOn = true/);
+    assert.match(controls, /setFlashlight\(true\)/);
+    assert.match(controls, /mobileFacingActive/);
     assert.match(read('mobile.css'), /orientation:portrait/);
     assert.match(read('mobile.css'), /content:\s*[\"']ПОВЕРНИТЕ ЭКРАН/);
     assert.match(read('mobile.css'), /\.game-wrapper\s*\{\s*display:\s*none\s*!important;\s*\}/);
