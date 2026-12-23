@@ -88,7 +88,7 @@
   }
   .mobile-rotate-hint { display:none; }
   @media (orientation:portrait) {
-    .game-wrapper,#mobile-controls { display:none !important; }
+    .game-wrapper { display:none !important; }\n    #mobile-controls { display:none !important; }
     body::before {
       content:"ПОВЕРНИТЕ ТЕЛЕФОН\A\AИгра «ГОСТИ» доступна только в горизонтальной ориентации";
       white-space:pre-line; position:fixed; inset:0; z-index:20000;
@@ -107,3 +107,26 @@
   }
 }
 @media (prefers-reduced-motion:reduce) { .mobile-action { transition:none; } }
+
+/* In-game prologue start prompt: large, legible and easy to tap on phones. */
+@media (pointer:coarse) {
+  #start-screen {
+    z-index:40000; padding:24px;
+    background:radial-gradient(ellipse at 50% 42%,rgba(54,22,19,.96),rgba(4,5,5,.99) 72%) !important;
+    color:#eee7dc !important; text-align:center;
+    font-family:"Courier New",monospace !important;
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  }
+  #start-screen > div:first-child {
+    margin-bottom:clamp(18px,5vh,42px) !important;
+    color:#e7d8c8 !important;
+    font-size:clamp(24px,6vw,42px) !important;
+    letter-spacing:.16em; text-shadow:0 0 24px rgba(170,55,43,.35);
+  }
+  #start-screen > div:last-child {
+    max-width:32rem; margin:0 auto !important;
+    color:#c5b9ab !important;
+    font-size:clamp(11px,2.4vw,16px) !important;
+    line-height:1.8; letter-spacing:.06em;
+  }
+}
