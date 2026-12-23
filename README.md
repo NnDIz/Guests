@@ -64,7 +64,9 @@ The game includes a touch-first control layer for phones and tablets:
 - Virtual analogue stick for movement, including diagonal movement.
 - Hold-to-run and hold-to-use-flashlight controls.
 - Context action button for house lights and prologue prompts.
-- Pause control, safe-area insets, portrait fallback layout, and landscape-first presentation.
+- Pause control, safe-area insets, and a landscape-only game view. Portrait mode displays a rotate-device screen.
+- The title-screen start button and the in-game prologue prompt accept touch input.
+- The title screen makes a best-effort request for the browser's landscape orientation lock. iOS Safari may not support this API; if the phone does not rotate, disable Orientation Lock in Control Center and rotate the device manually.
 - Responsive main menu and game HUD.
 
-Desktop keyboard and mouse controls remain available. Mobile controls are enabled on touch-capable devices and do not replace desktop input.
+Desktop keyboard and mouse controls remain available. Mobile controls are enabled on touch-capable devices and do not replace desktop input. Real-device testing on iOS Safari and Android Chrome is still required.
