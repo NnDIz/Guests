@@ -238,13 +238,19 @@ function updateHouseEnvironment(){
 
 function drawHouseLighting(darkContext){
  if(!darkContext||!gameStarted)return;
+ darkContext.save();
+ darkContext.globalCompositeOperation='destination-out';
  for(const l of HOUSE_LIGHTS){
   if(!l.enabled||l.battery<=0)continue;
   const x=l.x+camera.x,y=l.y+camera.y,r=l.radius;
   const g=darkContext.createRadialGradient(x,y,0,x,y,r);
-  g.addColorStop(0,'rgba(0,0,0,.94)');g.addColorStop(.58,'rgba(0,0,0,.72)');g.addColorStop(1,'rgba(0,0,0,0)');
-  darkContext.fillStyle=g;darkContext.beginPath();darkContext.arc(x,y,r,0,Math.PI*2);darkContext.fill();
+  g.addColorStop(0,'rgba(0,0,0,.98)');
+  g.addColorStop(.58,'rgba(0,0,0,.78)');
+  g.addColorStop(1,'rgba(0,0,0,0)');
+  darkContext.fillStyle=g;
+  darkContext.beginPath();darkContext.arc(x,y,r,0,Math.PI*2);darkContext.fill();
  }
+ darkContext.restore();
 }
 
 function drawHouseInteractionHint(){
