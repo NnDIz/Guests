@@ -24,6 +24,7 @@ jobs:
           node --check game-rooms.js
           node --check game-audio.js
           node --check game-logic.js
+          node --check game-environment.js
           node --check game-core.js
           node --check game-ai.js
           node --check game-fx.js
