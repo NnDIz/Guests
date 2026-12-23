@@ -1409,16 +1409,23 @@ function createFlashlightUI() {
 }
 
 function updatePlayerDirection() {
+    // The beam follows the pointer/touch target. Character facing is platform-specific.
     const dx = mouseX - player.x;
     const dy = mouseY - player.y;
-    
     flashlightAngle = Math.atan2(dy, dx);
-    
-    if (Math.abs(dx) > Math.abs(dy)) {
-        player.direction = dx > 0 ? 'right' : 'left';
-    } else {
-        player.direction = dy > 0 ? 'down' : 'up';
+
+    if (document.documentElement.classList.contains('is-touch-device')) {
+        const fx = window.mobileFacingX || 0;
+        const fy = window.mobileFacingY || 0;
+        if (window.mobileFacingActive && Math.hypot(fx, fy) > 0.16) {
+            if (Math.abs(fx) > Math.abs(fy)) player.direction = fx > 0 ? 'right' : 'left';
+            else player.direction = fy > 0 ? 'down' : 'up';
+        }
+        return;
     }
+
+    if (Math.abs(dx) > Math.abs(dy)) player.direction = dx > 0 ? 'right' : 'left';
+    else player.direction = dy > 0 ? 'down' : 'up';
 }
 
 function updateFlashlightHeat() {
