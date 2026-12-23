@@ -1,75 +1,79 @@
 <!DOCTYPE html>
 <html lang="ru">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>СВОИ</title>
-        <link rel="stylesheet" href="MainMenu_style.css">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&display=swap" rel="stylesheet">
-    </head>
-    <body>
-        <div class="MainMenu_Panel">
-            <div class="elegant-title">
-                <div class="glitch-text" data-text="СВОИ">СВОИ</div>
-            </div>
-            <button type="button" class="buttonMainMenu" aria-label="Начать игру">Начать игру</button>
-        </div>
-        <div class="lamps-container">
-            <div class="lamp-left-glass">
-                <div class="lamp-left-super-glow"></div>
-                <div class="lamp-left-glow"></div>
-                <div class="lamp-left-light"></div>
-            </div>
-            <div class="lamp-right-glass">
-                <div class="lamp-right-super-glow"></div>
-                <div class="lamp-right-glow"></div>
-                <div class="lamp-right-light"></div>
-            </div>
-        </div>
-        
-        <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const startButton = document.querySelector('.buttonMainMenu');
-            if (!startButton) return;
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <title>ГОСТИ — Психологический хоррор</title>
+  <link rel="stylesheet" href="MainMenu_style.css">
+</head>
+<body>
+  <main class="menu-shell">
+    <div class="menu-noise" aria-hidden="true"></div>
+    <div class="menu-scene" aria-hidden="true">
+      <div class="scene-window"><span class="window-glow"></span><span class="window-shadow"></span></div>
+      <div class="scene-floor"></div>
+      <div class="scene-door"><span></span></div>
+      <div class="scene-figure"></div>
+    </div>
 
-            let navigationStarted = false;
-            const startGame = (event) => {
-                if (navigationStarted) return;
-                if (event) {
-                    event.preventDefault();
-                    event.stopPropagation();
-                }
-                navigationStarted = true;
-                startButton.disabled = true;
-                startButton.setAttribute('aria-busy', 'true');
+    <section class="menu-content" aria-labelledby="game-title">
+      <div class="menu-kicker"><span class="kicker-line"></span> НЕ ВСЕ ДОМА ЖДУТ ТЕБЯ <span class="kicker-line"></span></div>
+      <div class="title-wrap">
+        <p class="title-overline">ИСТОРИЯ О ТОМ, КТО НЕ ДОЖДАЛСЯ</p>
+        <h1 id="game-title" class="game-title" data-text="ГОСТИ">ГОСТИ</h1>
+        <p class="title-subtitle">ДОМ НЕ ПУСТ. ОН ПРОСТО МОЛЧИТ.</p>
+      </div>
+      <button class="start-button" id="start-game" type="button">
+        <span class="button-mark" aria-hidden="true">▶</span>
+        <span>НАЧАТЬ ИГРУ</span>
+      </button>
+      <div class="menu-footer">
+        <span>2D ПСИХОЛОГИЧЕСКИЙ ХОРРОР</span>
+        <span class="footer-divider" aria-hidden="true"></span>
+        <span>ЛУЧШЕ ИГРАТЬ В НАУШНИКАХ</span>
+      </div>
+    </section>
+    <div class="menu-vignette" aria-hidden="true"></div>
+  </main>
 
-                // Orientation lock is best-effort: iOS Safari may not support it.
-                // Never let an unsupported or stalled browser API block the game navigation.
-                const requestLandscape = async () => {
-                    try {
-                        if (screen.orientation && typeof screen.orientation.lock === 'function') {
-                            if (!document.fullscreenElement &&
-                                document.documentElement.requestFullscreen) {
-                                await document.documentElement.requestFullscreen();
-                            }
-                            await screen.orientation.lock('landscape');
-                        }
-                    } catch (_) {
-                        // The player can rotate the device manually when the browser blocks locking.
-                    }
-                };
-                Promise.race([
-                    requestLandscape(),
-                    new Promise(resolve => setTimeout(resolve, 700))
-                ]).finally(() => window.location.assign('game.html'));
-            };
+  <script>
+    (() => {
+      const button = document.getElementById('start-game');
+      if (!button) return;
+      let started = false;
 
-            startButton.addEventListener('pointerup', startGame);
-            startButton.addEventListener('click', startGame);
-            startButton.addEventListener('touchend', startGame, { passive: false });
-        });
-        </script>
-    </body>
+      const navigate = () => {
+        if (started) return;
+        started = true;
+        button.disabled = true;
+        button.setAttribute('aria-busy', 'true');
+        document.body.classList.add('is-leaving');
+        window.setTimeout(() => window.location.assign('game.html'), 180);
+      };
+
+      button.addEventListener('click', () => {
+        // Orientation locking is supported only by some mobile browsers.
+        // On iOS the player can rotate manually; navigation must never depend on this API.
+        const orientation = screen.orientation;
+        const supportsLock = orientation && typeof orientation.lock === 'function';
+        const supportsFullscreen = typeof document.documentElement.requestFullscreen === 'function';
+
+        if (supportsLock && supportsFullscreen) {
+          let fullscreenRequest;
+          try { fullscreenRequest = document.documentElement.requestFullscreen(); }
+          catch (_) { navigate(); return; }
+          Promise.race([
+            Promise.resolve(fullscreenRequest)
+              .then(() => orientation.lock('landscape'))
+              .catch(() => undefined),
+            new Promise(resolve => window.setTimeout(resolve, 250))
+          ]).finally(navigate);
+          return;
+        }
+        navigate();
+      });
+    })();
+  </script>
+</body>
 </html>
