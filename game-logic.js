@@ -89,14 +89,17 @@ function showSMSMessage() {
         bottom: 50px;
         left: 50%;
         transform: translateX(-50%);
-        width: 500px;
+        width: min(500px, calc(100vw - 32px));
+        box-sizing: border-box;
+        max-height: calc(100dvh - 32px);
+        overflow-y: auto;
         background: rgba(0, 30, 0, 0.98);
         border: 4px solid #00ff00;
         border-radius: 15px;
         padding: 20px 25px;
         font-family: 'Press Start 2P', monospace;
         color: #00ff00;
-        font-size: 16px;
+        font-size: clamp(11px, 2.5vw, 16px);
         z-index: 20000;
         box-shadow: 0 0 50px #00ff00;
         text-shadow: 0 0 5px #00ff00;
@@ -2746,7 +2749,7 @@ window.addEventListener('keydown', (e) => {
     if (prologueActive && prologueStage === 'message' && (key === ' ' || key === 'space' || key === 'enter')) {
         e.preventDefault();
         const sms = document.getElementById('sms-message');
-        if (sms) sms.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+        if (sms) sms.click();
     }
     
     // Блокируем стандартное поведение для клавиш движения
