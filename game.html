@@ -22,7 +22,7 @@
             
             <div class="controls-hint">
                 <span>W</span> <span>A</span> <span>S</span> <span>D</span> — ДВИГ<br>
-                <span>SHIFT</span> — БЕГ
+                <span>SHIFT</span> — БЕГ<br><span>ESC</span> — ПАУЗА <span>M</span> — ЗВУК
             </div>
 
             <div class="sanity-container" id="sanityContainer" style="opacity: 0;">
@@ -34,11 +34,6 @@
                 <span id="timerText">10:00</span>
             </div>
             
-            <div class="flashlight-container" id="flashlightContainer" style="opacity: 0;">
-                <div class="flashlight-icon" id="flashlightIcon">🔦</div>
-                <div class="flashlight-text">ЛКМ - светить<br>Мышь - направление</div>
-            </div>
-            
             <div class="threat-indicator" id="threatIndicator"></div>
             <div class="transition-overlay" id="transitionOverlay"></div>
         </div>
@@ -48,6 +43,7 @@
     <script src="game-rooms.js"></script>
     <script src="game-audio.js"></script>    <!-- ЗВУКИ -->
     <script src="game-logic.js"></script>
-</head>
+    <script src="game-core.js"></script>
+    <script src="game-ai.js"></script>
 </body>
 </html>
