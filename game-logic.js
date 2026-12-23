@@ -371,49 +371,67 @@ function updatePrologue() {
 //#region GameOver
 function showGameOverScreen() {
     console.log('📺 showGameOverScreen ВЫЗВАН!');
-    
-    // Удаляем старый оверлей
+
     const old = document.getElementById('gameover-overlay');
     if (old) old.remove();
-    
-    // Создаем простой оверлей
+
     const overlay = document.createElement('div');
     overlay.id = 'gameover-overlay';
     overlay.style.cssText = `
         position: fixed;
-        top: 0;
-        left: 0;
+        inset: 0;
         width: 100%;
-        height: 100%;
-        background: rgba(0,0,0,0.95);
+        min-height: 100%;
+        min-height: 100dvh;
+        box-sizing: border-box;
+        padding: 24px;
+        background: rgba(0,0,0,0.96);
         z-index: 999999;
         display: flex;
         justify-content: center;
         align-items: center;
         font-family: 'Press Start 2P', monospace;
+        text-align: center;
     `;
-    
+
     overlay.innerHTML = `
-        <div style="text-align: center; color: #ff0000;">
-            <div style="font-size: 48px; margin-bottom: 40px;">GAME OVER</div>
-            <div style="font-size: 24px; color: #ffff00; margin-top: 30px;">НАЖМИ ПРОБЕЛ</div>
+        <div style="max-width: 680px; width: 100%; color: #ff3030;">
+            <div style="font-size: clamp(30px, 8vw, 52px); margin-bottom: 28px;">GAME OVER</div>
+            <div style="font-size: clamp(11px, 2.8vw, 16px); line-height: 1.8; color: #c9c9c9; margin-bottom: 30px;">
+                ТЫ НЕ СМОГ ПЕРЕЖИТЬ ЭТУ НОЧЬ
+            </div>
+            <button id="gameover-restart" type="button"
+                style="font: inherit; font-size: clamp(11px, 2.8vw, 16px); line-height: 1.6;
+                color: #fff; background: #651515; border: 2px solid #ff4545;
+                padding: 18px 22px; min-height: 58px; width: min(100%, 360px);
+                cursor: pointer; touch-action: manipulation;">
+                ИГРАТЬ СНОВА
+            </button>
+            <div style="font-size: 10px; color: #888; margin-top: 20px;">
+                ENTER / ПРОБЕЛ — ПРОДОЛЖИТЬ
+            </div>
         </div>
     `;
-    
+
     document.body.appendChild(overlay);
-    
-    // Обработчик рестарта
+
+    let restarting = false;
+    const restart = () => {
+        if (restarting) return;
+        restarting = true;
+        document.removeEventListener('keydown', handler);
+        overlay.remove();
+        restartGame();
+    };
     const handler = (e) => {
-        if (e.key === ' ' || e.key === 'space') {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
             e.preventDefault();
-            document.removeEventListener('keydown', handler);
-            overlay.remove();
-            restartGame();
+            restart();
         }
     };
+    overlay.querySelector('#gameover-restart').addEventListener('click', restart);
     document.addEventListener('keydown', handler);
 }
-
 function restartGame() {
     console.log('🔄 Перезапуск игры...');
     
