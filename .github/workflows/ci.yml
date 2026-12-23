@@ -1,0 +1,31 @@
+name: Guests Browser Game CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check game-config.js
+          node --check game-rooms.js
+          node --check game-audio.js
+          node --check game-logic.js
+          node --check game-core.js
+          node --check game-ai.js
+          node --check game-fx.js
+      - name: Validate game files and assets
+        run: node --test repository-integrity.test.cjs
