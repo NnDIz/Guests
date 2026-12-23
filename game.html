@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СВОИ - Пиксельный дом</title>
+    
+    <!-- Шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="game_css.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <div class="game-container">
+            <canvas id="gameCanvas" width="1200" height="800"></canvas>
+            
+            <div class="ui-panel">
+                > КОМНАТА: <span class="room-name" id="roomName">ЗАГРУЗКА...</span>
+            </div>
+            
+            <div class="controls-hint">
+                <span>W</span> <span>A</span> <span>S</span> <span>D</span> — ДВИГ<br>
+                <span>SHIFT</span> — БЕГ
+            </div>
+
+            <div class="sanity-container" id="sanityContainer" style="opacity: 0;">
+                <div class="sanity-bar" id="sanityBar" style="width: 100%;"></div>
+                <div class="sanity-text">РАССУДОК</div>
+            </div>
+            
+            <div class="timer-container" id="timerContainer" style="opacity: 0;">
+                <span id="timerText">10:00</span>
+            </div>
+            
+            <div class="flashlight-container" id="flashlightContainer" style="opacity: 0;">
+                <div class="flashlight-icon" id="flashlightIcon">🔦</div>
+                <div class="flashlight-text">ЛКМ - светить<br>Мышь - направление</div>
+            </div>
+            
+            <div class="threat-indicator" id="threatIndicator"></div>
+            <div class="transition-overlay" id="transitionOverlay"></div>
+        </div>
+    </div>
+
+    <script src="game-config.js"></script>
+    <script src="game-rooms.js"></script>
+    <script src="game-audio.js"></script>    <!-- ЗВУКИ -->
+    <script src="game-logic.js"></script>
+</head>
+</body>
+</html>

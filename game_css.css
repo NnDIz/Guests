@@ -1,0 +1,412 @@
+/* ===========================================
+   style.css - АТМОСФЕРНЫЙ ХОРРОР-СТИЛЬ
+   =========================================== */
+
+/* ОБНУЛЕНИЕ СТИЛЕЙ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* ТЕЛО СТРАНИЦЫ - КРОВАВЫЙ ФОН */
+body {
+    background: linear-gradient(135deg, #1a0f0f 0%, #0a0505 100%);
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* КРОВАВЫЕ ПОДТЕКИ НА ФОНЕ */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 30%, rgba(139, 0, 0, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(139, 0, 0, 0.15) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, 
+                    rgba(139, 0, 0, 0.03) 0px, 
+                    rgba(139, 0, 0, 0.03) 2px, 
+                    transparent 2px, 
+                    transparent 8px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ГЛАВНЫЙ КОНТЕЙНЕР ИГРЫ - С КРОВАВЫМ СВЕЧЕНИЕМ */
+.game-wrapper {
+    position: relative;
+    width: 1200px;
+    height: 800px;
+    overflow: hidden;
+    border: 4px solid #3a0f0f;
+    box-shadow: 
+        0 0 0 4px #1a0505,
+        0 0 40px rgba(139, 0, 0, 0.6),
+        inset 0 0 30px rgba(139, 0, 0, 0.3);
+    background-color: #000;
+    z-index: 1;
+}
+
+/* КОНТЕЙНЕР КАНВАСА */
+.game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+}
+
+/* ХОЛСТ ДЛЯ РИСОВАНИЯ */
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+    filter: contrast(1.1) brightness(0.9); /* Легкая коррекция для мрачности */
+}
+
+/* ПАНЕЛЬ С НАЗВАНИЕМ КОМНАТЫ - КРОВАВЫЙ СТИЛЬ */
+.ui-panel {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(20, 5, 5, 0.85);
+    color: #ff6666;
+    padding: 12px 20px;
+    border: 2px solid #8b0000;
+    z-index: 1000;
+    font-size: 14px;
+    text-shadow: 2px 2px 0 #2a0000, 0 0 10px #ff0000;
+    backdrop-filter: blur(2px);
+    white-space: nowrap;
+    pointer-events: none;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    box-shadow: 0 0 20px rgba(139, 0, 0, 0.5);
+    letter-spacing: 1px;
+}
+
+/* НАЗВАНИЕ КОМНАТЫ - ПУЛЬСИРУЕТ */
+.room-name {
+    color: #ff3333;
+    margin-left: 10px;
+    animation: textFlicker 3s infinite;
+}
+
+/* ПАНЕЛЬ С ПОДСКАЗКАМИ - СТИЛЬ СТАРОГО БОЛЬНИЧНОГО ТЕЛЕВИЗОРА */
+.controls-hint {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    color: #66ff66;
+    background: rgba(5, 20, 5, 0.8);
+    padding: 15px 20px;
+    border: 2px solid #006600;
+    font-size: 12px;
+    z-index: 1000;
+    line-height: 2;
+    white-space: normal;
+    pointer-events: none;
+    width: auto;
+    height: auto;
+    text-align: left;
+    border-radius: 0;
+    backdrop-filter: blur(2px);
+    box-shadow: 0 0 20px rgba(0, 100, 0, 0.5);
+    text-shadow: 0 0 5px #00ff00;
+    animation: monitorFlicker 5s infinite;
+}
+
+/* КЛАВИШИ В ПОДСКАЗКЕ */
+.controls-hint span {
+    color: #000;
+    border: 2px solid #00aa00;
+    background: rgba(0, 255, 0, 0.7);
+    padding: 8px 12px;
+    margin: 0 4px 4px 0;
+    display: inline-block;
+    font-weight: bold;
+    box-shadow: 2px 2px 0 #004400;
+    font-size: 14px;
+    text-shadow: none;
+}
+
+/* ШКАЛА РАССУДКА - КРОВАВАЯ */
+.sanity-container {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 40px;
+    background: rgba(10, 0, 0, 0.8);
+    border: 3px solid #8b0000;
+    box-shadow: 0 0 0 2px #000, 0 0 30px rgba(139, 0, 0, 0.8);
+    z-index: 5000;
+    opacity: 0;
+    transition: opacity 1s ease;
+    backdrop-filter: blur(2px);
+}
+
+.sanity-bar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff3333, #8b0000, #4a0000);
+    box-shadow: inset 0 0 10px rgba(255, 0, 0, 0.5);
+    transition: width 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ЭФФЕКТ КРОВИ НА ШКАЛЕ РАССУДКА */
+.sanity-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(45deg, 
+        rgba(139, 0, 0, 0.3) 0px, 
+        rgba(139, 0, 0, 0.3) 4px, 
+        transparent 4px, 
+        transparent 8px);
+    pointer-events: none;
+}
+
+.sanity-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffaaaa;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    text-shadow: 2px 2px 0 #3a0000, 0 0 10px #ff0000;
+    z-index: 5001;
+    white-space: nowrap;
+    letter-spacing: 2px;
+}
+
+/* ТАЙМЕР - СТИЛЬ БОМБЫ */
+.timer-container {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(5, 5, 15, 0.9);
+    border: 3px solid #00aaff;
+    padding: 10px 20px;
+    color: #88ddff;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 18px;
+    text-shadow: 0 0 10px #00aaff, 2px 2px 0 #000;
+    z-index: 5000;
+    box-shadow: 0 0 30px rgba(0, 170, 255, 0.5);
+    backdrop-filter: blur(2px);
+    letter-spacing: 2px;
+}
+
+/* ФОНАРИК - ИНДУСТРИАЛЬНЫЙ СТИЛЬ */
+.flashlight-container {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background: rgba(20, 20, 20, 0.9);
+    border: 2px solid #ffff66;
+    padding: 10px 20px;
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    box-shadow: 0 0 20px rgba(255, 255, 100, 0.3);
+}
+
+.flashlight-icon {
+    font-size: 32px;
+    filter: drop-shadow(0 0 5px #ffff00);
+    opacity: 0.3;
+    transition: all 0.2s;
+}
+
+.flashlight-icon.active {
+    opacity: 1;
+    filter: drop-shadow(0 0 15px #ffff00) brightness(1.5);
+    animation: flashlightFlicker 2s infinite;
+}
+
+.flashlight-text {
+    color: #ffffaa;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    text-shadow: 0 0 5px #ffff00;
+}
+
+/* ИНДИКАТОР УГРОЗЫ - ПУЛЬСИРУЮЩЕЕ КРАСНОЕ СВЕЧЕНИЕ */
+.threat-indicator {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(139, 0, 0, 0.25) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 4000;
+    display: none;
+    mix-blend-mode: screen;
+}
+
+.threat-indicator.active {
+    display: block;
+    animation: threatPulse 1.5s infinite;
+}
+
+/* ЗАТЕМНЕНИЕ ПРИ ПЕРЕХОДАХ */
+.transition-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s steps(4);
+    z-index: 2000;
+}
+
+.transition-overlay.active {
+    opacity: 1;
+}
+
+/* ПЕРЕГРЕВ UI - ЯРКО-КРАСНЫЙ */
+#overheat-container {
+    border: 4px solid #ff3300 !important;
+    background: rgba(20, 0, 0, 0.98) !important;
+    box-shadow: 0 0 150px #ff3300 !important;
+}
+
+#overheat-container div:first-child {
+    color: #ff6633 !important;
+    text-shadow: 0 0 20px #ff0000 !important;
+}
+
+/* ========== АНИМАЦИИ ========== */
+
+/* МЕРЦАНИЕ ТЕКСТА */
+@keyframes textFlicker {
+    0%, 100% { opacity: 1; text-shadow: 0 0 5px #ff0000; }
+    92% { opacity: 1; }
+    94% { opacity: 0.7; text-shadow: 0 0 15px #ff0000; }
+    96% { opacity: 0.9; }
+    98% { opacity: 0.5; text-shadow: 0 0 20px #ff0000; }
+}
+
+/* МЕРЦАНИЕ МОНИТОРА */
+@keyframes monitorFlicker {
+    0%, 100% { opacity: 1; }
+    95% { opacity: 1; }
+    96% { opacity: 0.8; }
+    97% { opacity: 1; }
+    98% { opacity: 0.6; }
+    99% { opacity: 1; }
+}
+
+/* ПУЛЬСАЦИЯ УГРОЗЫ */
+@keyframes threatPulse {
+    0% { opacity: 0.2; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.1); }
+    100% { opacity: 0.2; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ПУЛЬСАЦИЯ ФОНАРИКА */
+@keyframes flashlightFlicker {
+    0%, 100% { filter: drop-shadow(0 0 10px #ffff00) brightness(1.5); }
+    50% { filter: drop-shadow(0 0 20px #ffff00) brightness(2); }
+    95% { filter: drop-shadow(0 0 8px #ffff00) brightness(1.3); }
+    96% { filter: drop-shadow(0 0 15px #ffff00) brightness(1.8); }
+}
+
+/* ПУЛЬСАЦИЯ ПРИ ПЕРЕГРЕВЕ */
+@keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+    50% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; box-shadow: 0 0 200px #ff3300; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+}
+
+@keyframes keyBlink {
+    0% { transform: scale(1); background: #333; color: #ff6633; }
+    50% { transform: scale(1.1); background: #ff3300; color: #000; box-shadow: 0 0 50px #ff3300; }
+    100% { transform: scale(1); background: #333; color: #ff6633; }
+}
+
+@keyframes textBlink {
+    0% { opacity: 1; transform: scale(1); color: #ff3333; }
+    50% { opacity: 0.5; transform: scale(1.1); color: #ff0000; text-shadow: 0 0 30px #ff0000; }
+    100% { opacity: 1; transform: scale(1); color: #ff3333; }
+}
+
+/* ЭФФЕКТ КРОВАВОГО ДОЖДЯ (опционально) */
+.blood-rain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3000;
+    opacity: 0.1;
+    background: repeating-linear-gradient(180deg, 
+        transparent, 
+        transparent 10px, 
+        rgba(139, 0, 0, 0.1) 10px, 
+        rgba(139, 0, 0, 0.1) 12px);
+    animation: bloodRain 20s linear infinite;
+}
+
+@keyframes bloodRain {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+}
+
+/* АДАПТАЦИЯ ДЛЯ МАЛЕНЬКИХ ЭКРАНОВ */
+@media (max-width: 1300px) {
+    .game-wrapper {
+        width: 1000px !important;
+        height: 667px !important;
+    }
+}
+
+@media (max-width: 1100px) {
+    .game-wrapper {
+        width: 900px !important;
+        height: 600px !important;
+    }
+}
+
+@media (max-width: 950px) {
+    .game-wrapper {
+        width: 800px !important;
+        height: 533px !important;
+    }
+}

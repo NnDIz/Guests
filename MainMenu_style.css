@@ -1,0 +1,678 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+
+
+.MainMenu_Panel {
+    background-color: rgb(55, 0, 255);
+    box-shadow: 0 0 50px rgb(5, 255, 255);
+    width: 800px;
+    height: 700px;
+    display: flex;
+    position: relative;
+    border-radius: 30px;
+    border: 3px solid rgb(39, 107, 255);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.lamps-container {
+    position: fixed;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+
+.lamp-left-glass {
+    background: radial-gradient(circle at 20% 50%, 
+        rgba(255, 255, 255, 1) 0%,
+        rgba(255, 255, 200, 1) 5%,
+        rgba(255, 255, 100, 1) 10%,
+        rgba(255, 220, 50, 1) 15%,
+        rgba(255, 200, 0, 1) 20%,
+        rgba(255, 180, 0, 0.95) 25%,
+        rgba(255, 160, 0, 0.9) 30%,
+        rgba(255, 140, 0, 0.85) 35%,
+        rgba(255, 120, 0, 0.8) 40%,
+        rgba(255, 100, 0, 0.75) 45%,
+        rgba(255, 80, 0, 0.7) 50%,
+        rgba(255, 60, 0, 0.65) 55%,
+        rgba(255, 40, 0, 0.6) 60%,
+        rgba(200, 20, 0, 0.55) 65%,
+        rgba(150, 0, 0, 0.5) 70%,
+        transparent 90%);
+    filter: blur(25px) brightness(2);
+    width: 150px;
+    height: 250px;
+    transform: translate(200px, 80px) scale(1.2);
+    border-radius: 30% 30% 20% 20% / 40% 40% 30% 30%;
+    opacity: 1;
+    mix-blend-mode: screen;
+    position: relative;
+    box-shadow: 
+        0 0 100px rgba(255, 255, 200, 1),
+        0 0 200px rgba(255, 200, 100, 1),
+        0 0 300px rgba(255, 150, 50, 0.9),
+        0 0 400px rgba(255, 100, 0, 0.8),
+        0 0 500px rgba(255, 50, 0, 0.7),
+        inset 0 0 50px rgba(255, 255, 255, 1);
+    animation: superBrightPulse 2s infinite alternate;
+    z-index: 10;
+}
+
+.lamp-left-glass::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    width: 50%;
+    height: 40%;
+    background: radial-gradient(circle at 30% 30%, 
+        rgba(255, 255, 255, 1) 0%, 
+        rgba(255, 255, 200, 0.8) 50%,
+        transparent 90%);
+    border-radius: 50%;
+    filter: blur(10px);
+    mix-blend-mode: screen;
+}
+
+.lamp-left-glass::after {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    right: -50px;
+    bottom: -50px;
+    background: radial-gradient(circle at 20% 50%, 
+        rgba(255, 255, 200, 0.6) 0%,
+        rgba(255, 200, 100, 0.5) 20%,
+        rgba(255, 100, 0, 0.4) 40%,
+        transparent 70%);
+    filter: blur(40px);
+    z-index: -1;
+    border-radius: 50%;
+    mix-blend-mode: screen;
+}
+
+.lamp-left-glow {
+    position: absolute;
+    top: -200px;
+    left: -200px;
+    width: 550px;
+    height: 650px;
+    background: radial-gradient(circle at 20% 50%, 
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(255, 255, 150, 0.8) 10%,
+        rgba(255, 200, 100, 0.7) 20%,
+        rgba(255, 150, 50, 0.6) 30%,
+        rgba(255, 100, 0, 0.5) 40%,
+        rgba(255, 50, 0, 0.4) 50%,
+        transparent 80%);
+    filter: blur(70px) brightness(1.8);
+    mix-blend-mode: screen;
+    opacity: 0.9;
+    animation: glowBreath 3s infinite alternate;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.lamp-left-super-glow {
+    position: absolute;
+    top: -300px;
+    left: -300px;
+    width: 750px;
+    height: 850px;
+    background: radial-gradient(circle at 20% 50%, 
+        rgba(255, 255, 255, 0.8) 0%,
+        rgba(255, 255, 200, 0.7) 15%,
+        rgba(255, 200, 100, 0.6) 30%,
+        rgba(255, 100, 0, 0.5) 45%,
+        transparent 75%);
+    filter: blur(100px) brightness(1px);
+    mix-blend-mode: screen;
+    opacity: 0.5;
+    animation: superGlowPulse 4s infinite alternate;
+    pointer-events: none;
+    z-index: 4;
+}
+
+@keyframes superBrightPulse {
+    0% {
+        filter: blur(25px) brightness(1.8);
+        box-shadow: 
+            0 0 100px rgba(255, 255, 200, 1),
+            0 0 200px rgba(255, 200, 100, 1),
+            0 0 300px rgba(255, 150, 50, 0.9),
+            0 0 400px rgba(255, 100, 0, 0.8);
+        opacity: 0.95;
+    }
+    50% {
+        filter: blur(30px) brightness(2.2);
+        box-shadow: 
+            0 0 150px rgba(255, 255, 255, 1),
+            0 0 250px rgba(255, 255, 150, 1),
+            0 0 350px rgba(255, 200, 100, 1),
+            0 0 450px rgba(255, 150, 50, 0.9),
+            0 0 550px rgba(255, 100, 0, 0.8);
+        opacity: 1;
+    }
+    100% {
+        filter: blur(28px) brightness(2);
+        box-shadow: 
+            0 0 120px rgba(255, 255, 220, 1),
+            0 0 220px rgba(255, 220, 120, 1),
+            0 0 320px rgba(255, 180, 70, 0.95),
+            0 0 420px rgba(255, 120, 20, 0.85);
+        opacity: 0.98;
+    }
+}
+
+@keyframes glowBreath {
+    0% {
+        filter: blur(70px) brightness(1.7);
+        opacity: 0.8;
+        transform: scale(1);
+    }
+    100% {
+        filter: blur(90px) brightness(2);
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes superGlowPulse {
+    0% {
+        filter: blur(100px) brightness(1.8);
+        opacity: 0.7;
+        transform: scale(0.9);
+    }
+    100% {
+        filter: blur(130px) brightness(2.2);
+        opacity: 0.9;
+        transform: scale(1.1);
+    }
+}
+
+
+.lamp-right-glass {
+    background: radial-gradient(circle at 80% 50%, 
+        rgba(255, 255, 255, 1) 0%,
+        rgba(255, 255, 200, 1) 5%,
+        rgba(255, 255, 100, 1) 10%,
+        rgba(255, 220, 50, 1) 15%,
+        rgba(255, 200, 0, 1) 20%,
+        rgba(255, 180, 0, 0.95) 25%,
+        rgba(255, 160, 0, 0.9) 30%,
+        rgba(255, 140, 0, 0.85) 35%,
+        rgba(255, 120, 0, 0.8) 40%,
+        rgba(255, 100, 0, 0.75) 45%,
+        rgba(255, 80, 0, 0.7) 50%,
+        rgba(255, 60, 0, 0.65) 55%,
+        rgba(255, 40, 0, 0.6) 60%,
+        rgba(200, 20, 0, 0.55) 65%,
+        rgba(150, 0, 0, 0.5) 70%,
+        transparent 90%);
+    filter: blur(25px) brightness(2);
+    width: 150px;
+    height: 250px;
+    transform: translate(600px, -400px) scale(1.2);
+    border-radius: 30% 30% 20% 20% / 40% 40% 30% 30%;
+    opacity: 1;
+    mix-blend-mode: screen;
+    position: relative;
+    box-shadow: 
+        0 0 100px rgba(255, 255, 200, 1),
+        0 0 200px rgba(255, 200, 100, 1),
+        0 0 300px rgba(255, 150, 50, 0.9),
+        0 0 400px rgba(255, 100, 0, 0.8),
+        0 0 500px rgba(255, 50, 0, 0.7),
+        inset 0 0 50px rgba(255, 255, 255, 1);
+    animation: superBrightPulse 2s infinite alternate;
+    z-index: 10;
+    float: right;
+}
+
+.lamp-right-glass::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    right: 10%; 
+    width: 50%;
+    height: 40%;
+    background: radial-gradient(circle at 70% 30%,
+        rgba(255, 255, 255, 1) 0%, 
+        rgba(255, 255, 200, 0.8) 50%,
+        transparent 90%);
+    border-radius: 50%;
+    filter: blur(10px);
+    mix-blend-mode: screen;
+}
+
+.lamp-right-glass::after {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    left: auto; 
+    bottom: -50px;
+    width: auto;
+    background: radial-gradient(circle at 80% 50%, 
+        rgba(255, 255, 200, 0.6) 0%,
+        rgba(255, 200, 100, 0.5) 20%,
+        rgba(255, 100, 0, 0.4) 40%,
+        transparent 70%);
+    filter: blur(40px);
+    z-index: -1;
+    border-radius: 50%;
+    mix-blend-mode: screen;
+}
+
+.lamp-right-glow {
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 550px;
+    height: 650px;
+    background: radial-gradient(circle at 80% 50%,
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(255, 255, 150, 0.8) 10%,
+        rgba(255, 200, 100, 0.7) 20%,
+        rgba(255, 150, 50, 0.6) 30%,
+        rgba(255, 100, 0, 0.5) 40%,
+        rgba(255, 50, 0, 0.4) 50%,
+        transparent 80%);
+    filter: blur(70px) brightness(1.8);
+    mix-blend-mode: screen;
+    opacity: 0.9;
+    animation: glowBreath 3s infinite alternate;
+    pointer-events: none;
+    z-index: 5;
+}
+
+
+
+.lamp-right-super-glow {
+    position: absolute;
+    top: -300px;
+    right: -300px;
+    width: 750px;
+    height: 850px;
+    background: radial-gradient(circle at 80% 50%,
+        rgba(255, 255, 255, 0.8) 0%,
+        rgba(255, 255, 200, 0.7) 15%,
+        rgba(255, 200, 100, 0.6) 30%,
+        rgba(255, 100, 0, 0.5) 45%,
+        transparent 75%);
+    filter: blur(100px) brightness(1.8);
+    mix-blend-mode: screen;
+    opacity: 0.5;
+    animation: superGlowPulse 4s infinite alternate;
+    pointer-events: none;
+    z-index: 4;
+}
+
+
+.elegant-title {
+    position: absolute;
+    top: 50px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+}
+
+.glitch-text {
+    font-size: 150px;
+    font-weight: 700px;
+    font-family: 'Rubik Glitch';
+    position: relative;
+    animation: digitalGlitch 2s infinite;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+    content: "СВОИ";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* background: black; */
+    overflow: hidden;
+}
+
+.glitch-text::before {
+    left: 2px;
+    text-shadow: 2px 0 rgb(255, 0, 0);
+    animation: glitchBefore 1.5s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+    left: -2px;
+    text-shadow: 2px 0 #ff00ff;
+    animation: glitchAfter 1.8s infinite linear alternate-reverse;
+}
+
+@keyframes digitalGlitch {
+    0% { transform: translate(0,0) skew(0deg); opacity: 1;}
+    10% { transform: translate(10,0) skew(0deg); opacity: 1;}
+    20% { transform: translate(-20,0) skew(0deg); opacity: 1;}
+    30% { transform: translate(50,0) skew(0deg); opacity: 1;}
+    40% { transform: translate(-20,0) skew(0deg); opacity: 1;}
+    80% { transform: translate(30,0) skew(0deg); opacity: 1;}
+    100% { transform: translate(0,0) skew(0deg); opacity: 1;}
+}
+
+@keyframes glitchBefore {
+    0% { clip-path: inset(0 0 0 0); left: 2px; }
+    5% { clip-path: inset(10% 0 30% 0); left: -15px; }
+    10% { clip-path: inset(40% 0 20% 0); left: 25px; }
+    15% { clip-path: inset(70% 0 10% 0); left: -30px; }
+    20% { clip-path: inset(20% 0 50% 0); left: 18px; }
+    25% { clip-path: inset(90% 0 0 0); left: -22px; }
+    30% { clip-path: inset(0 0 60% 0); left: 30px; }
+    35% { clip-path: inset(30% 0 40% 0); left: -18px; }
+    40% { clip-path: inset(60% 0 15% 0); left: 15px; }
+    45% { clip-path: inset(80% 0 5% 0); left: -25px; }
+    50% { clip-path: inset(0 0 0 0); left: 2px; }
+    55% { clip-path: inset(25% 0 35% 0); left: -12px; }
+    60% { clip-path: inset(55% 0 25% 0); left: 20px; }
+    65% { clip-path: inset(75% 0 10% 0); left: -28px; }
+    70% { clip-path: inset(15% 0 45% 0); left: 22px; }
+    75% { clip-path: inset(85% 0 5% 0); left: -16px; }
+    80% { clip-path: inset(5% 0 70% 0); left: 12px; }
+    85% { clip-path: inset(45% 0 30% 0); left: -20px; }
+    90% { clip-path: inset(65% 0 20% 0); left: 24px; }
+    95% { clip-path: inset(95% 0 0 0); left: -10px; }
+    100% { clip-path: inset(0 0 0 0); left: 2px; }
+}
+
+
+@keyframes glitchAfter {
+    0% { clip-path: inset(0 0 0 0); left: -2px; }
+    8% { clip-path: inset(15% 0 45% 0); left: 20px; }
+    16% { clip-path: inset(50% 0 25% 0); left: -25px; }
+    24% { clip-path: inset(80% 0 10% 0); left: 18px; }
+    32% { clip-path: inset(25% 0 40% 0); left: -15px; }
+    40% { clip-path: inset(60% 0 20% 0); left: 22px; }
+    48% { clip-path: inset(90% 0 0 0); left: -28px; }
+    56% { clip-path: inset(5% 0 65% 0); left: 12px; }
+    64% { clip-path: inset(35% 0 35% 0); left: -20px; }
+    72% { clip-path: inset(70% 0 15% 0); left: 25px; }
+    80% { clip-path: inset(0 0 0 0); left: -2px; }
+    88% { clip-path: inset(40% 0 30% 0); left: -18px; }
+    96% { clip-path: inset(75% 0 10% 0); left: 15px; }
+    100% { clip-path: inset(0 0 0 0); left: -2px; }
+}
+
+.buttonMainMenu {
+    width: 400px;
+    height: 120px;
+    background-color: rgb(16, 0, 163);
+    border: 5px solid rgb(0, 60, 255);
+    box-shadow: 10px 15px 500px rgb(109, 155, 255);
+    border-bottom: 4px solid rgb(0, 68, 255);
+    border-radius: 50px;
+    justify-content: center;
+    display: flex;
+    transition: 0.3s;
+    position: relative;
+    align-items: center;
+    font-size: 30px;
+    font-weight: bold;
+    color:antiquewhite;
+}
+
+.buttonMainMenu:hover {
+    border-bottom-width: 18px;
+    box-shadow: 10px 15px 500px rgb(142, 177, 255);
+    transform: translateY(-25px);
+    background-color: rgb(0, 38, 255);
+}
+
+.buttonMainMenu:active {
+    transform: translateY(5px);
+    border-bottom-width: 10px;
+}
+
+
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 9998;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Модальное окно */
+.game-mode-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    width: 90%;
+    max-width: 600px;
+}
+
+.game-mode-modal.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Контент модального окна */
+.modal-content {
+    background: linear-gradient(145deg, #1a1a2e, #16213e);
+    border: 3px solid #ffaa33;
+    border-radius: 30px;
+    padding: 30px;
+    position: relative;
+    box-shadow: 
+        0 0 50px rgba(255, 215, 0, 0.5),
+        0 0 100px rgba(255, 100, 0, 0.3),
+        inset 0 0 30px rgba(255, 215, 0, 0.3);
+    animation: modalPulse 3s infinite alternate;
+}
+
+/* Кнопка закрытия сверху */
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(145deg, #ffaa33, #b8860b);
+    border: 2px solid #ffd700;
+    border-radius: 50%;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    line-height: 1;
+    padding: 0;
+}
+
+.modal-close:hover {
+    transform: scale(1.1) rotate(90deg);
+    background: linear-gradient(145deg, #ff5500, #ffaa00);
+    box-shadow: 0 0 30px rgba(255, 100, 0, 0.8);
+    border-color: white;
+}
+
+.modal-close:active {
+    transform: scale(0.95);
+}
+
+/* Заголовок */
+.modal-title {
+    color: #ffd700;
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 30px;
+    margin-top: 10px;
+    font-family: 'Rubik Glitch', sans-serif;
+    text-shadow: 
+        0 0 20px #ffaa00,
+        0 0 40px #ff5500,
+        2px 2px 0 #000;
+    letter-spacing: 2px;
+    animation: titleGlitch 3s infinite;
+}
+
+/* Контейнер кнопок */
+.modal-buttons {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Кнопки выбора режима */
+.mode-btn {
+    background: linear-gradient(145deg, #2a2a4a, #0f0f2a);
+    border: 3px solid #ffaa33;
+    border-radius: 20px;
+    padding: 25px;
+    width: 220px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 10px 20px rgba(0,0,0,0.5),
+        0 0 30px rgba(255,170,0,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Эффект свечения при наведении */
+.mode-btn::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 50% 50%, 
+        rgba(255, 215, 0, 0.3) 0%,
+        transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.mode-btn:hover::before {
+    opacity: 1;
+    animation: rotate 4s linear infinite;
+}
+
+.mode-btn:hover {
+    transform: translateY(-10px) scale(1.05);
+    border-color: #ff5500;
+    box-shadow: 
+        0 20px 30px rgba(0,0,0,0.6),
+        0 0 50px #ffaa00,
+        0 0 100px #ff5500;
+}
+
+.mode-btn:active {
+    transform: translateY(5px) scale(0.95);
+}
+
+/* Иконка кнопки */
+.btn-icon {
+    font-size: 64px;
+    filter: drop-shadow(0 0 20px #ffaa00);
+    animation: iconFloat 3s infinite alternate;
+}
+
+/* Текст кнопки */
+.btn-text {
+    color: #ffd700;
+    font-size: 24px;
+    font-weight: bold;
+    font-family: 'Rubik Glitch', sans-serif;
+    text-shadow: 0 0 10px #ffaa00;
+}
+
+/* Описание */
+.btn-desc {
+    color: #aaa;
+    font-size: 14px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+/* Анимации */
+@keyframes modalPulse {
+    0% {
+        box-shadow: 
+            0 0 50px rgba(255, 215, 0, 0.5),
+            0 0 100px rgba(255, 100, 0, 0.3),
+            inset 0 0 30px rgba(255, 215, 0, 0.3);
+    }
+    100% {
+        box-shadow: 
+            0 0 80px rgba(255, 215, 0, 0.8),
+            0 0 150px rgba(255, 100, 0, 0.5),
+            inset 0 0 50px rgba(255, 215, 0, 0.5);
+    }
+}
+
+@keyframes titleGlitch {
+    0%, 100% { transform: skew(0deg); opacity: 1; }
+    92% { transform: skew(5deg); opacity: 0.8; text-shadow: -2px 0 red, 2px 0 blue; }
+    94% { transform: skew(-5deg); opacity: 0.9; text-shadow: 2px 0 red, -2px 0 blue; }
+    96% { transform: skew(3deg); opacity: 0.7; text-shadow: -3px 0 red, 3px 0 blue; }
+    98% { transform: skew(-3deg); opacity: 0.8; text-shadow: 3px 0 red, -3px 0 blue; }
+}
+
+@keyframes iconFloat {
+    0% { transform: translateY(0); filter: drop-shadow(0 0 20px #ffaa00); }
+    100% { transform: translateY(-10px); filter: drop-shadow(0 0 30px #ff5500); }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

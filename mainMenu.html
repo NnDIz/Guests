@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>СВОИ</title>
+        <link rel="stylesheet" href="MainMenu_style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <div class="MainMenu_Panel">
+            <div class="elegant-title">
+                <div class="glitch-text" data-text="СВОИ">СВОИ</div>
+            </div>
+            <div class="buttonMainMenu">Начать игру</div>
+        </div>
+        <div class="lamps-container">
+            <div class="lamp-left-glass">
+                <div class="lamp-left-super-glow"></div>
+                <div class="lamp-left-glow"></div>
+                <div class="lamp-left-light"></div>
+            </div>
+            <div class="lamp-right-glass">
+                <div class="lamp-right-super-glow"></div>
+                <div class="lamp-right-glow"></div>
+                <div class="lamp-right-light"></div>
+            </div>
+        </div>
+        
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const startButton = document.querySelector('.buttonMainMenu');
+            
+            if (startButton) {
+                startButton.addEventListener('click', function() {
+                    // Просто переходим в игру
+                    window.location.href = 'game.html';
+                });
+            }
+        });
+        </script>
+    </body>
+</html>
