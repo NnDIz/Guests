@@ -36,7 +36,7 @@ Open `http://localhost:8000` in a desktop browser.
 - **E** — switch a nearby emergency lamp on/off (limited battery, roughly 83 seconds per lamp).
 - **Enter** — restart after the ending screen.
 
-The current control scheme is keyboard and mouse. Mobile layout is being improved, but touch controls are not yet implemented.
+Desktop controls use keyboard and mouse. Phones and tablets use the touch controls described below.
 
 ## Project structure
 
