@@ -1,0 +1,65 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const read = (file) => fs.readFileSync(path.join(process.cwd(), file), 'utf8');
+const exists = (file) => fs.existsSync(path.join(process.cwd(), file));
+
+test('HTML entry points reference existing local scripts and styles', () => {
+    for (const htmlFile of ['index.html', 'mainMenu.html', 'game.html']) {
+        const html = read(htmlFile);
+        const refs = [
+            ...[...html.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map((match) => match[1]),
+            ...[...html.matchAll(/<link[^>]+href=["']([^"']+\.css)["']/gi)].map((match) => match[1])
+        ];
+        for (const ref of refs) {
+            if (/^(?:https?:)?\/\//i.test(ref)) continue;
+            assert.ok(exists(ref), `${htmlFile} references missing file: ${ref}`);
+        }
+    }
+});
+
+test('game script order preserves dependencies and overrides', () => {
+    const html = read('game.html');
+    const scripts = [...html.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map((match) => match[1]);
+    assert.deepEqual(scripts, [
+        'game-config.js',
+        'game-rooms.js',
+        'game-audio.js',
+        'game-logic.js',
+        'game-core.js',
+        'game-ai.js',
+        'game-fx.js'
+    ]);
+});
+
+test('all configured audio and furniture assets exist', () => {
+    const audio = read('game-audio.js');
+    const audioPaths = [...audio.matchAll(/loadSound\([^,]+,\s*["']([^"']+)["']/g)].map((match) => match[1]);
+    assert.ok(audioPaths.length > 0);
+    for (const asset of audioPaths) assert.ok(exists(asset), `Missing audio asset: ${asset}`);
+
+    const config = read('game-config.js');
+    const base = config.match(/const basePath\s*=\s*["']([^"']+)["']/);
+    assert.ok(base, 'Furniture base path must exist');
+    const furniture = [...config.matchAll(/\.src\s*=\s*basePath\s*\+\s*["']([^"']+)["']/g)]
+        .map((match) => base[1] + match[1]);
+    const direct = [...config.matchAll(/\.src\s*=\s*["']((?:Sprites|Sounds)\/[^"']+)["']/g)]
+        .map((match) => match[1]);
+    for (const asset of [...furniture, ...direct]) {
+        assert.ok(exists(asset), `Missing image asset: ${asset}`);
+    }
+});
+
+test('flashlight shake effect is registered and loaded', () => {
+    const audio = read('game-audio.js');
+    assert.match(audio, /loadSound\(['"]flashlight_shake['"],\s*['"]Sounds\/flashlight-shake\.mp3['"]\)/);
+    assert.match(audio, /function playFlashlightShake\(\)/);
+});
+
+test('main menu declares Russian and responsive styles are present', () => {
+    assert.match(read('mainMenu.html'), /<html lang="ru">/);
+    assert.match(read('MainMenu_style.css'), /@media \(max-width: 850px\)/);
+    assert.match(read('game_css.css'), /@media \(max-width: 850px\)/);
+});
