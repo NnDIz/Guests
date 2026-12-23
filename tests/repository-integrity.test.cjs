@@ -105,6 +105,6 @@ test('mobile game controls and viewport adaptation are wired', () => {
     assert.match(menu, /НАЧАТЬ ИГРУ/);
     assert.match(menu, /portrait-rotate/);
     assert.match(read('MainMenu_style.css'), /\.ceiling-lamp/);
-    assert.match(menu, /ПОВЕРНИТЕ ЭКРАН[\\s\\S]*ГОРИЗОНТАЛЬНО/);
+    assert.match(menu, /ПОВЕРНИТЕ ЭКРАН[\s\S]*ГОРИЗОНТАЛЬНО/);
     assert.match(read('game-logic.js'), /addEventListener\('pointerdown', startHandler/);
 });
