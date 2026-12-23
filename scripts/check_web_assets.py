@@ -20,7 +20,7 @@ class AssetParser(HTMLParser):
 
 def main():
     missing = []
-    for page in ("mainMenu.html", "game.html"):
+    for page in ("index.html", "mainMenu.html", "game.html"):
         parser = AssetParser()
         parser.feed((ROOT / page).read_text(encoding="utf-8"))
         for asset in parser.assets:
