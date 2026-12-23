@@ -33,13 +33,28 @@
   .mobile-action.is-active { background:rgba(104,72,24,.94); transform:translateY(1px); box-shadow:inset 0 0 12px rgba(255,220,120,.2); }
   .mobile-rotate-hint { display:none; }
   @media (orientation:portrait) {
-    body { justify-content:flex-start; align-items:flex-start; }
-    .game-wrapper { width:100vw !important; max-height:56svh; max-height:56dvh; flex:none; }
-    .mobile-left, .mobile-right { bottom:calc(18px + env(safe-area-inset-bottom)); }
-    .mobile-stick { width:clamp(100px,28vw,132px); height:clamp(100px,28vw,132px); }
-    .mobile-right { grid-template-columns:repeat(2,minmax(72px, 22vw)); gap:8px; }
-    .mobile-action { min-height:52px; }
-    .mobile-rotate-hint { display:block; position:absolute; top:calc(56dvh + 10px); left:50%; transform:translateX(-50%); width:90%; text-align:center; color:rgba(235,220,200,.58); font-size:10px; line-height:1.4; pointer-events:none; }
+    .game-wrapper { display:none !important; }
+    #mobile-controls { display:none !important; }
+    body::before {
+      content:"ПОВЕРНИТЕ ТЕЛЕФОН\\A\\AИгра доступна только в горизонтальной ориентации";
+      white-space:pre-line;
+      position:fixed;
+      inset:0;
+      z-index:20000;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      text-align:center;
+      color:#eee4d8;
+      background:radial-gradient(ellipse at center, #211313 0%, #090606 72%);
+      font-family:Arial,sans-serif;
+      font-size:clamp(18px,5vw,25px);
+      font-weight:800;
+      line-height:1.7;
+      letter-spacing:1px;
+      text-shadow:0 2px 18px rgba(180,35,25,.45);
+    }
   }
   @media (orientation:landscape) and (max-height:520px) {
     .game-wrapper { width:min(100vw,150dvh) !important; max-height:100dvh; }
