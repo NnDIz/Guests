@@ -30,9 +30,7 @@ function drawRoom(name) {
     drawHouseBase(name);
     ctx.save();
     ctx.shadowColor = '#000d'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8;
-    for (const w of r.walls) {
-        ctx.fillStyle = '#4b4238'; ctx.fillRect(w.x, w.y, w.w, w.h);
-    }
+    r.walls.forEach((wall, index) => drawHouseWallSegment(wall, index));
     for (const f of r.furniture || []) {
         const s = furnitureSprites[f.sprite];
         if (!s?.complete || !s.naturalWidth) continue;
