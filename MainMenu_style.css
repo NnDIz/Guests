@@ -741,3 +741,28 @@ body {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Final mobile menu sizing: no fixed minimums that overflow small phones. */
+@media (max-width: 600px) {
+  body { min-height:100svh; min-height:100dvh; padding:10px; }
+  .MainMenu_Panel { width:100%; height:min(88svh,720px); min-height:0; border-radius:16px; border-width:2px; }
+  .elegant-title { top:clamp(22px,8vh,64px); }
+  .glitch-text { font-size:clamp(42px,16vw,88px); }
+  .buttonMainMenu { width:min(82vw,340px); height:clamp(64px,12vh,88px); font-size:clamp(16px,4.5vw,22px); }
+  .lamp-left-glass { transform:translate(0,7vh) scale(.45); transform-origin:top left; }
+  .lamp-right-glass { transform:translate(60vw,-28vh) scale(.45); transform-origin:top right; }
+  .game-mode-modal { width:calc(100vw - 24px); max-height:88svh; overflow-y:auto; }
+  .modal-content { padding:22px 14px; border-radius:18px; }
+  .modal-title { font-size:clamp(22px,7vw,32px); margin-bottom:18px; }
+  .modal-buttons { gap:12px; }
+  .mode-btn { width:min(100%,240px); padding:16px 12px; }
+  .btn-icon { font-size:42px; }
+  .btn-text { font-size:18px; }
+}
+@media (max-height:420px) and (orientation:landscape) {
+  .MainMenu_Panel { height:94svh; }
+  .elegant-title { top:8px; }
+  .glitch-text { font-size:min(18vh,72px); }
+  .buttonMainMenu { height:54px; }
+  .lamp-left-glass, .lamp-right-glass { opacity:.45; }
+}
