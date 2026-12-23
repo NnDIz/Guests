@@ -1,6 +1,6 @@
-# СВОИ — браузерный хоррор
+# ГОСТИ — браузерный хоррор
 
-Repository: **Guests**. The current in-game title in the HTML is **СВОИ**; confirm the final public title before the first release so the repository name, title screen, and store/itch page agree.
+Repository: **Guests**. The public title is **ГОСТИ** (repository: `Guests`).
 
 A 2D pixel-art survival horror game: продержись 10 минут, пока не вернутся родители. Игрок исследует дом, использует фонарик, следит за рассудком и пытается пережить появление трёх типов гостей.
 
@@ -60,13 +60,13 @@ GitHub Actions checks JavaScript syntax, HTML script/style references, game scri
 
 ## Mobile support
 
-The game includes a touch-first control layer for phones and tablets:
+The game includes a landscape-first touch control layer for phones and tablets:
 - Virtual analogue stick for movement, including diagonal movement.
 - Hold-to-run and hold-to-use-flashlight controls.
 - Context action button for house lights and prologue prompts.
 - Pause control, safe-area insets, and a landscape-only game view. Portrait mode displays a rotate-device screen.
-- The title-screen start button and the in-game prologue prompt accept touch input.
+- The title-screen start button and the in-game prologue prompt accept touch input. Game initialization completes before the prologue start overlay is shown, preventing an early tap from racing the loading sequence.
 - The title screen makes a best-effort request for the browser's landscape orientation lock. iOS Safari may not support this API; if the phone does not rotate, disable Orientation Lock in Control Center and rotate the device manually.
-- Responsive main menu and game HUD.
+- Responsive main menu and game HUD. The 1200×800 game canvas keeps its native 3:2 aspect ratio and is centered in landscape viewports instead of being stretched.
 
 Desktop keyboard and mouse controls remain available. Mobile controls are enabled on touch-capable devices and do not replace desktop input. Real-device testing on iOS Safari and Android Chrome is still required.
