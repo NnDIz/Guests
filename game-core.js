@@ -66,6 +66,8 @@ function drawDarkness() {
         }
         dctx.fill();
     }
+    // Включённые комнатные лампы вырезают безопасные светлые зоны из темноты.
+    drawHouseLighting(dctx);
     ctx.drawImage(dark, 0, 0);
     // глаза гостей видны в темноте
     ctx.save();
