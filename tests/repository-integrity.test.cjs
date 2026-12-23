@@ -90,6 +90,8 @@ test('mobile game controls and viewport adaptation are wired', () => {
         assert.match(controls, new RegExp(id));
     }
     assert.match(controls, /pointerdown/);
+    assert.match(controls, /aimAtPointer/);
+    assert.match(controls, /pointerType !== 'touch'/);
     assert.match(controls, /pointercancel/);
     assert.match(controls, /flashlightOn = true/);
     assert.match(read('mobile.css'), /orientation:portrait/);
