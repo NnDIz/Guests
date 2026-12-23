@@ -114,25 +114,31 @@ function showSMSMessage() {
         <div style="background: rgba(0, 20, 0, 0.9); padding: 20px; border-radius: 10px; border: 1px solid #00ff00;">
             <span style="color: #ffffff; font-size: 18px; line-height: 1.5;">Сынок, мы с папой приедем через 10 минут. В нашем районе скоро отключат свет. У нас в гостиной на тумбочке лежит фонарик, он, конечно, довольно древний, но пока нас не будет, воспользуйся им, чтоб страшно не было.</span>
         </div>
-        <div style="text-align: right; margin-top: 15px; font-size: 12px; color: #ffff00;">
-            ${matchMedia('(pointer: coarse)').matches ? 'КОСНИТЕСЬ ЭКРАНА, ЧТОБЫ ПРОДОЛЖИТЬ' : '[ ПРОБЕЛ / ENTER ] чтобы закрыть'}
-        </div>
+        <button id="sms-continue" type="button" style="display:block;width:100%;box-sizing:border-box;margin-top:16px;padding:18px 12px;background:#062006;border:3px solid #00ff00;border-radius:8px;color:#ffff00;font-family:inherit;font-size:clamp(11px,2.8vw,16px);line-height:1.6;cursor:pointer;touch-action:manipulation;pointer-events:auto;position:relative;z-index:2;">
+            ${matchMedia('(pointer: coarse)').matches ? '▶ КОСНУТЬСЯ — ПРОДОЛЖИТЬ' : 'ПРОБЕЛ / ENTER — ПРОДОЛЖИТЬ'}
+        </button>
     `;
     
     document.body.appendChild(smsDiv);
-    // On touchscreens the whole message is a continue target.
+    // A dedicated, high-contrast button is the single touch/keyboard target.
     const closeSMS = (event) => {
-        if (event) { event.preventDefault(); event.stopPropagation(); }
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
         if (!smsDiv.isConnected || prologueStage !== 'message') return;
         smsDiv.remove();
         prologueStage = 'flashlight';
         showSpeech("Нужно взять фонарик...", 2000);
         console.log('📱 Сообщение закрыто');
     };
-    smsDiv.style.cursor = 'pointer';
-    smsDiv.style.touchAction = 'manipulation';
-    smsDiv.addEventListener('pointerup', closeSMS);
-    smsDiv.addEventListener('click', closeSMS);
+    const continueButton = smsDiv.querySelector('#sms-continue');
+    continueButton.addEventListener('click', closeSMS);
+    continueButton.addEventListener('pointerup', (event) => {
+        // iOS Safari can deliver pointerup before synthesizing click.
+        if (event.pointerType === 'touch') closeSMS(event);
+    });
+    continueButton.addEventListener('touchend', closeSMS, { passive: false });
 
     
     const style = document.createElement('style');
@@ -2749,7 +2755,7 @@ window.addEventListener('keydown', (e) => {
     if (prologueActive && prologueStage === 'message' && (key === ' ' || key === 'space' || key === 'enter')) {
         e.preventDefault();
         const sms = document.getElementById('sms-message');
-        if (sms) sms.click();
+        if (sms) { const button = sms.querySelector('#sms-continue'); if (button) button.click(); }
     }
     
     // Блокируем стандартное поведение для клавиш движения
