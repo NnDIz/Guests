@@ -446,7 +446,7 @@ canvas {
 
     .sanity-container,
     .timer-container {
-        transform: scale(clamp(.55, 1vw, 1));
+        transform: scale(.7);
         transform-origin: top right;
     }
 }
