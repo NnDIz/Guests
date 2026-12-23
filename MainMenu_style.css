@@ -438,6 +438,9 @@ body {
     position: relative;
     align-items: center;
     cursor: pointer;
+    z-index: 1102;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     font-family: inherit;
     padding: 0;
     font-size: 30px;
