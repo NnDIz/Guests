@@ -145,7 +145,7 @@ body {
         rgba(255, 200, 100, 0.6) 30%,
         rgba(255, 100, 0, 0.5) 45%,
         transparent 75%);
-    filter: blur(100px) brightness(1px);
+    filter: blur(100px) brightness(1);
     mix-blend-mode: screen;
     opacity: 0.5;
     animation: superGlowPulse 4s infinite alternate;
@@ -340,7 +340,7 @@ body {
 
 .glitch-text {
     font-size: 150px;
-    font-weight: 700px;
+    font-weight: 700;
     font-family: 'Rubik Glitch';
     position: relative;
     animation: digitalGlitch 2s infinite;
@@ -372,11 +372,11 @@ body {
 
 @keyframes digitalGlitch {
     0% { transform: translate(0,0) skew(0deg); opacity: 1;}
-    10% { transform: translate(10,0) skew(0deg); opacity: 1;}
-    20% { transform: translate(-20,0) skew(0deg); opacity: 1;}
-    30% { transform: translate(50,0) skew(0deg); opacity: 1;}
+    10% { transform: translate(10px,0) skew(0deg); opacity: 1;}
+    20% { transform: translate(-20px,0) skew(0deg); opacity: 1;}
+    30% { transform: translate(50px,0) skew(0deg); opacity: 1;}
     40% { transform: translate(-20,0) skew(0deg); opacity: 1;}
-    80% { transform: translate(30,0) skew(0deg); opacity: 1;}
+    80% { transform: translate(30px,0) skew(0deg); opacity: 1;}
     100% { transform: translate(0,0) skew(0deg); opacity: 1;}
 }
 
@@ -675,4 +675,65 @@ body {
 @keyframes rotate {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
+}
+
+/* Responsive menu: preserve the original artwork while fitting smaller displays. */
+@media (max-width: 850px) {
+    body {
+        min-height: 100svh;
+        padding: 16px;
+    }
+
+    .MainMenu_Panel {
+        width: min(92vw, 800px);
+        height: min(86svh, 700px);
+        min-height: 420px;
+        border-radius: 22px;
+    }
+
+    .elegant-title {
+        top: clamp(20px, 7vh, 50px);
+    }
+
+    .glitch-text {
+        font-size: clamp(44px, 17vw, 150px);
+    }
+
+    .buttonMainMenu {
+        width: min(80vw, 400px);
+        height: clamp(76px, 15vh, 120px);
+        font-size: clamp(18px, 4vw, 30px);
+        border-radius: clamp(20px, 5vw, 50px);
+    }
+
+    .lamp-left-glass {
+        transform: translate(10vw, 8vh) scale(.7);
+    }
+
+    .lamp-right-glass {
+        transform: translate(60vw, -35vh) scale(.7);
+    }
+}
+
+@media (max-height: 520px) {
+    .MainMenu_Panel {
+        height: 92svh;
+        min-height: 0;
+    }
+
+    .elegant-title {
+        top: 12px;
+    }
+
+    .buttonMainMenu {
+        height: 64px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
