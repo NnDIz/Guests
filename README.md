@@ -10,7 +10,7 @@ From the repository root, start a static server:
 python -m http.server 8080
 ```
 
-Open [http://localhost:8080/mainMenu.html](http://localhost:8080/mainMenu.html).
+Open [http://localhost:8080/](http://localhost:8080/); the root page redirects to the title screen.
 
 Opening the HTML file directly may work, but using a local server is more reliable for browser APIs and asset loading.
 
