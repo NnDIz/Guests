@@ -30,17 +30,28 @@ function showStartScreen() {
     
     document.body.appendChild(startDiv);
     
-    // Обработчик первого взаимодействия
-    const startHandler = () => {
+    // The first user gesture starts the prologue on desktop and touch devices.
+    const startHandler = (event) => {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        if (!startDiv.isConnected) return;
         userInteracted = true;
-        document.body.removeChild(startDiv);
+        startDiv.remove();
         document.removeEventListener('keydown', startHandler);
         document.removeEventListener('click', startHandler);
-        
-        // Теперь можно начинать пролог
+        startDiv.removeEventListener('pointerdown', startHandler);
+        startDiv.removeEventListener('touchstart', startHandler);
+
+        // Start audio and the prologue directly inside the user's gesture.
         startPrologue();
     };
-    
+
+    startDiv.style.touchAction = 'manipulation';
+    startDiv.style.webkitTapHighlightColor = 'transparent';
+    startDiv.addEventListener('pointerdown', startHandler, { passive: false });
+    startDiv.addEventListener('touchstart', startHandler, { passive: false });
     document.addEventListener('keydown', startHandler);
     document.addEventListener('click', startHandler);
 }
