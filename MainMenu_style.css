@@ -1,6 +1,7 @@
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 
@@ -435,6 +436,9 @@ body {
     transition: 0.3s;
     position: relative;
     align-items: center;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 0;
     font-size: 30px;
     font-weight: bold;
     color:antiquewhite;
