@@ -161,9 +161,13 @@ function drawHouseLamp(lamp){
  ctx.restore();
 }
 
-function drawHouseDecor(roomName){
+function drawHouseBase(roomName){
  const room=rooms[roomName];if(!room)return;
  drawHouseWear(roomName,room);drawHouseTrim(room);
+}
+
+function drawHouseDecor(roomName){
+ const room=rooms[roomName];if(!room)return;
  for(const item of HOUSE_DECOR[roomName]||[])drawHouseProp(item[0],item[1],item[2],item[3]);
  for(const lamp of HOUSE_LIGHTS)if(lamp.room===roomName)drawHouseLamp(lamp);
 }
@@ -226,9 +230,6 @@ window.addEventListener('keydown',event=>{
  if(toggleNearestHouseLight()){event.preventDefault();event.stopPropagation();}
 });
 
-window.addEventListener('keydown',event=>{
- if(event.code==='KeyE'&&!nearestHouseLight())return;
-},true);
 
 const updateSanityBeforeHouseLights=updateSanity;
 updateSanity=function(){
