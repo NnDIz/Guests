@@ -45,6 +45,23 @@
     display:block; position:fixed; inset:0; z-index:12000;
     pointer-events:none; font-family:Arial,sans-serif; touch-action:none;
   }
+  .mobile-fullscreen {
+    position:fixed; top:calc(8px + env(safe-area-inset-top));
+    right:calc(10px + env(safe-area-inset-right)); z-index:12002;
+    width:38px; height:34px; border:1px solid rgba(190,180,165,.55);
+    border-radius:3px; color:#eee9df; background:rgba(12,13,13,.88);
+    font:22px/1 Arial,sans-serif; pointer-events:auto; touch-action:manipulation;
+  }
+  .mobile-fullscreen.is-active { color:#f1d99b; border-color:#a88c50; }
+  #mobile-fullscreen-notice {
+    position:fixed; z-index:13000; left:50%; top:50%;
+    transform:translate(-50%,-50%); width:min(88vw,420px);
+    padding:16px 18px; border:1px solid rgba(190,180,165,.6);
+    background:rgba(8,9,9,.97); color:#eee9df;
+    font:14px/1.6 Arial,sans-serif; text-align:center;
+    box-shadow:0 8px 32px rgba(0,0,0,.7); pointer-events:none;
+  }
+  html.is-touch-device .controls-hint { display:none !important; }
   .mobile-left,.mobile-right {
     position:absolute; bottom:calc(10px + env(safe-area-inset-bottom)); pointer-events:none;
   }
@@ -101,6 +118,7 @@
     }
   }
   @media (orientation:landscape) and (max-height:430px) {
+    .mobile-fullscreen { top:calc(4px + env(safe-area-inset-top)); width:32px; height:30px; font-size:19px; }
     .mobile-left,.mobile-right { bottom:calc(5px + env(safe-area-inset-bottom)); }
     .mobile-stick { width:clamp(76px,18vh,94px); height:clamp(76px,18vh,94px); }
     .mobile-right { grid-template-columns:repeat(2,minmax(54px,7vw)); gap:5px; }
