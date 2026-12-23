@@ -38,6 +38,32 @@
     let axisY = 0;
     let sprintPointer = null;
     let flashlightPointer = null;
+    let aimPointer = null;
+    const canvas = document.getElementById('gameCanvas');
+
+    const aimAtPointer = (event) => {
+        if (!canvas || typeof player === 'undefined') return;
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        mouseX = (event.clientX - rect.left) * scaleX - camera.x;
+        mouseY = (event.clientY - rect.top) * scaleY - camera.y;
+    };
+    if (canvas) {
+        canvas.addEventListener('pointerdown', event => {
+            if (event.pointerType !== 'touch') return;
+            aimPointer = event.pointerId;
+            aimAtPointer(event);
+        });
+        canvas.addEventListener('pointermove', event => {
+            if (aimPointer === event.pointerId) aimAtPointer(event);
+        });
+        const releaseAim = event => {
+            if (aimPointer === event.pointerId) aimPointer = null;
+        };
+        canvas.addEventListener('pointerup', releaseAim);
+        canvas.addEventListener('pointercancel', releaseAim);
+    }
 
     const setKey = (key, value) => {
         if (typeof keys !== 'undefined') keys[key] = value;
@@ -50,6 +76,7 @@
     };
 
     const updateAim = () => {
+        if (aimPointer !== null) return;
         if (typeof player === 'undefined' || typeof mouseX === 'undefined') return;
         let x = axisX;
         let y = axisY;
