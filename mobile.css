@@ -88,7 +88,8 @@
   }
   .mobile-rotate-hint { display:none; }
   @media (orientation:portrait) {
-    .game-wrapper { display:none !important; }\n    #mobile-controls { display:none !important; }
+    .game-wrapper { display:none !important; }
+    #mobile-controls { display:none !important; }
     body::before {
       content:"ПОВЕРНИТЕ ТЕЛЕФОН\A\AИгра «ГОСТИ» доступна только в горизонтальной ориентации";
       white-space:pre-line; position:fixed; inset:0; z-index:20000;
