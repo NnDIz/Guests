@@ -145,7 +145,13 @@ AudioManager.play = function (name, volume = 1) {
     if (!this.enabled || !s || !s.loaded) return;
     const a = s.loop || name === 'TV_active' ? s.audio : s.audio.cloneNode();
     a.volume = this.volume * volume;
-    a.play().catch(() => {});
+    if (a !== s.audio) {
+        this.activeEffects.add(a);
+        a.addEventListener('ended', () => this.activeEffects.delete(a), { once: true });
+    }
+    a.play().catch(() => {
+        if (a !== s.audio) this.activeEffects.delete(a);
+    });
 };
 
 // перегрев не блокирует ходьбу и не проходится зажатым пробелом

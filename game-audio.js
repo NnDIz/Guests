@@ -1,6 +1,7 @@
 const AudioManager = {
     // Все звуковые эффекты
     sounds: {},
+    activeEffects: new Set(),
     
     // Настройки
     enabled: true,
@@ -24,6 +25,7 @@ const AudioManager = {
         this.loadSound('flashlight_On', 'Sounds/flashlight_On.mp3');
         this.loadSound('flashlight_Off', 'Sounds/flashlight-Off.mp3');
         this.loadSound('flashlight-overheat', 'Sounds/flashlight-overheat.mp3');
+        this.loadSound('flashlight_shake', 'Sounds/flashlight-shake.mp3');
         
         // Звуки для игрока
         this.loadSound('sanity_low', 'Sounds/sanity-low.mp3');
@@ -77,10 +79,14 @@ const AudioManager = {
         }
         
         try {
-            const playPromise = sound.audio.cloneNode();
-            playPromise.volume = this.volume * volume;
-            playPromise.play().catch(e => {
-                // Игнорируем ошибки автовоспроизведения
+            const instance = sound.loop ? sound.audio : sound.audio.cloneNode();
+            instance.volume = this.volume * volume;
+            if (instance !== sound.audio) {
+                this.activeEffects.add(instance);
+                instance.addEventListener('ended', () => this.activeEffects.delete(instance), { once: true });
+            }
+            instance.play().catch(() => {
+                if (instance !== sound.audio) this.activeEffects.delete(instance);
             });
         } catch (e) {
             console.warn(`⚠️ Ошибка воспроизведения ${name}:`, e);
@@ -94,6 +100,11 @@ const AudioManager = {
             sound.audio.pause();
             sound.audio.currentTime = 0;
         }
+        for (const effect of this.activeEffects) {
+            effect.pause();
+            effect.currentTime = 0;
+        }
+        this.activeEffects.clear();
         // Останавливаем и звук низкого рассудка
         this.stopLowSanityLoop();
     },
@@ -111,6 +122,7 @@ const AudioManager = {
         for (let name in this.sounds) {
             this.sounds[name].audio.volume = this.volume;
         }
+        for (const effect of this.activeEffects) effect.volume = this.volume;
         console.log(`🔊 Громкость: ${Math.round(this.volume * 100)}%`);
     },
 

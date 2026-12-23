@@ -28,4 +28,4 @@ jobs:
           node --check game-ai.js
           node --check game-fx.js
       - name: Validate game files and assets
-        run: node --test tests/*.test.cjs
+        run: node --test tests/*.test.cjs repository-integrity.test.cjs

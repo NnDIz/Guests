@@ -410,3 +410,58 @@ canvas {
         height: 533px !important;
     }
 }
+
+/* Fit the 3:2 game viewport to narrow and short screens instead of clipping it. */
+@media (max-width: 850px) {
+    body {
+        width: 100%;
+        height: 100dvh;
+        min-height: 100dvh;
+    }
+
+    .game-wrapper {
+        width: min(100vw, 150dvh) !important;
+        height: auto !important;
+        max-height: 100dvh;
+        aspect-ratio: 3 / 2;
+        border-width: clamp(1px, 0.5vw, 4px);
+    }
+
+    .game-container,
+    canvas {
+        width: 100%;
+        height: 100%;
+    }
+
+    .ui-panel {
+        top: clamp(4px, 1.5vw, 20px);
+        left: clamp(4px, 1.5vw, 20px);
+        padding: clamp(5px, 1vw, 12px);
+        font-size: clamp(7px, 1.2vw, 14px);
+    }
+
+    .controls-hint {
+        font-size: clamp(6px, 0.9vw, 11px);
+    }
+
+    .sanity-container,
+    .timer-container {
+        transform: scale(.7);
+        transform-origin: top right;
+    }
+}
+
+@media (max-height: 420px) {
+    .game-wrapper {
+        width: min(100vw, 150dvh) !important;
+        max-height: 100dvh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
