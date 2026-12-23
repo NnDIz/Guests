@@ -32,8 +32,8 @@ function updateGhosts() {
         if (g.stun > 0) { g.stun--; continue; }
         if (g.type === 'OBSERVER') {
             // держится на расстоянии и наводит остальных
-            tx = px + (g.x - px) / dist * 280;
-            ty = py + (g.y - py) / dist * 280;
+            tx = px + (g.x - px) / dist * 230;
+            ty = py + (g.y - py) / dist * 230;
         } else if (!alert) {
             if (!g.goal || Math.hypot(g.goal.x - g.x, g.goal.y - g.y) < 20) {
                 const base = swarm.seen || g;
