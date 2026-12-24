@@ -22,7 +22,8 @@ test('HTML entry points reference existing local scripts and styles', () => {
 
 test('game script order preserves dependencies and overrides', () => {
     const html = read('game.html');
-    const scripts = [...html.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map((match) => match[1]);
+    const scripts = [...html.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)]
+        .map((match) => match[1].split(/[?#]/, 1)[0]);
     assert.deepEqual(scripts, [
         'game-config.js',
         'game-rooms.js',
@@ -111,4 +112,19 @@ test('mobile game controls and viewport adaptation are wired', () => {
     assert.match(read('MainMenu_style.css'), /\.ceiling-lamp/);
     assert.match(menu, /ПОВЕРНИТЕ ЭКРАН[\s\S]*ГОРИЗОНТАЛЬНО/);
     assert.match(read('game-logic.js'), /addEventListener\('pointerdown', startHandler/);
+});
+
+test('ghost sprite sheets are present and rendered as animated 8-frame strips', () => {
+    for (const asset of [
+        'Sprites/Ghosts/observer.png',
+        'Sprites/Ghosts/wanderer.png',
+        'Sprites/Ghosts/reaper.png'
+    ]) assert.ok(exists(asset), `Missing ghost sprite sheet: ${asset}`);
+
+    const logic = read('game-logic.js');
+    assert.match(logic, /const frameCount = 8/);
+    assert.match(logic, /frameIndex \* frameWidth, 0, frameWidth, sprite\.naturalHeight/);
+    assert.match(logic, /ghostSprites\.OBSERVER\.src/);
+    assert.match(logic, /ghostSprites\.WANDERER\.src/);
+    assert.match(logic, /ghostSprites\.REAPER\.src/);
 });
