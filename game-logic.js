@@ -2039,9 +2039,13 @@ const ghostSprites = {
     WANDERER: new Image(),
     REAPER: new Image()
 };
-ghostSprites.OBSERVER.src = 'Sprites/Ghosts/observer.png';
-ghostSprites.WANDERER.src = 'Sprites/Ghosts/wanderer.png';
-ghostSprites.REAPER.src = 'Sprites/Ghosts/reaper.png';
+for (const [type, sprite] of Object.entries(ghostSprites)) {
+    sprite.onload = () => console.info(`[Guests] Спрайт ${type} загружен: ${sprite.naturalWidth}x${sprite.naturalHeight}`);
+    sprite.onerror = () => console.error(`[Guests] Не удалось загрузить спрайт ${type}:`, sprite.src);
+}
+ghostSprites.OBSERVER.src = './Sprites/Ghosts/observer.png';
+ghostSprites.WANDERER.src = './Sprites/Ghosts/wanderer.png';
+ghostSprites.REAPER.src = './Sprites/Ghosts/reaper.png';
 
 function drawGhosts() {
     if (!gameStarted || prologueActive) return;
