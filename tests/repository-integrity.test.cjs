@@ -15,7 +15,8 @@ test('HTML entry points reference existing local scripts and styles', () => {
         ];
         for (const ref of refs) {
             if (/^(?:https?:)?\/\//i.test(ref)) continue;
-            assert.ok(exists(ref), `${htmlFile} references missing file: ${ref}`);
+            const localPath = ref.split(/[?#]/, 1)[0];
+            assert.ok(exists(localPath), `${htmlFile} references missing file: ${ref}`);
         }
     }
 });
