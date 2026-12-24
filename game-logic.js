@@ -973,6 +973,24 @@ function updateGhosts() {
         // ========== ПОВЕДЕНИЕ ПРИЗРАКОВ ==========
         brain.stateTimer++;
         
+        const sprite = ghostSprites[ghost.type];
+        if (sprite && sprite.complete && sprite.naturalWidth > 0) {
+            // Сохраняем пропорции исходного PNG и масштабируем по типу гостя.
+            const baseSize = ghost.size * (ghost.type === 'REAPER' ? 3.8 : 3.2);
+            const ratio = sprite.naturalWidth / sprite.naturalHeight;
+            const drawHeight = baseSize;
+            const drawWidth = drawHeight * ratio;
+            const alpha = ghost.type === 'OBSERVER'
+                ? 0.72 + Math.sin(time * 0.005 + ghost.spawnTime) * 0.12
+                : ghost.type === 'WANDERER' ? 0.92 : 1;
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.shadowColor = ghost.type === 'REAPER' ? '#b20b16'
+                : ghost.type === 'OBSERVER' ? '#b9d8ff' : '#6e9a80';
+            ctx.shadowBlur = ghost.type === 'REAPER' ? 28 : 15;
+            ctx.drawImage(sprite, ghost.x - drawWidth / 2, ghostY - drawHeight / 2, drawWidth, drawHeight);
+            ctx.restore();
+        } else {
         // ========== 1. НАБЛЮДАТЕЛЬ ==========
         if (ghost.type === 'OBSERVER') {
             if (brain.stateTimer > 100) {
@@ -2033,6 +2051,16 @@ function drawPlayer() {
 //#endregion
 
 //#region призраков
+// Спрайты трёх типов гостей. Если файл ещё не загрузился, временно остаётся процедурная отрисовка.
+const ghostSprites = {
+    OBSERVER: new Image(),
+    WANDERER: new Image(),
+    REAPER: new Image()
+};
+ghostSprites.OBSERVER.src = 'Sprites/Ghosts/observer.png';
+ghostSprites.WANDERER.src = 'Sprites/Ghosts/wanderer.png';
+ghostSprites.REAPER.src = 'Sprites/Ghosts/reaper.png';
+
 function drawGhosts() {
     if (!gameStarted || prologueActive) return;
     
@@ -2274,6 +2302,8 @@ function drawGhosts() {
             ctx.fillStyle = '#330000';
             
             ctx.restore();
+        }
+        
         }
         
         // ========== ПОЛОСКА ЗДОРОВЬЯ ==========
