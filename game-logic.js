@@ -2062,18 +2062,50 @@ function drawGhosts() {
         
         const sprite = ghostSprites[ghost.type];
         if (sprite && sprite.complete && sprite.naturalWidth > 0) {
-            // Размер задаётся относительно типа призрака, пропорции PNG сохраняются.
-            const drawHeight = ghost.size * (ghost.type === 'REAPER' ? 3.8 : 3.2);
-            const drawWidth = drawHeight * (sprite.naturalWidth / sprite.naturalHeight);
+            // Все три PNG — горизонтальные sprite sheets из 8 отдельных кадров.
+            const frameCount = 8;
+            const frameWidth = sprite.naturalWidth / frameCount;
+            const frameIndex = Math.floor(time / 125 + (ghost.spawnTime || 0)) % frameCount;
+            const seesPlayer = ghost.type === 'WANDERER'
+                && Math.hypot(player.x - ghost.x, player.y - ghostY) < 200;
+            const drawHeight = ghost.size * (ghost.type === 'REAPER' ? 3.8 : 3.2)
+                * (seesPlayer ? 1.12 : 1);
+            const drawWidth = drawHeight * (frameWidth / sprite.naturalHeight);
             const alpha = ghost.type === 'OBSERVER'
                 ? 0.72 + Math.sin(time * 0.005 + ghost.spawnTime) * 0.12
-                : ghost.type === 'WANDERER' ? 0.92 : 1;
+                : ghost.type === 'WANDERER' ? (seesPlayer ? 1 : 0.92) : 1;
+
+            // Сохраняем характерные следы Скитальца и Жнеца поверх новых спрайтов.
+            if (ghost.type === 'WANDERER' || ghost.type === 'REAPER') {
+                if (!ghost.trail) ghost.trail = [];
+                ghost.trail.push({ x: ghost.x, y: ghostY, alpha: ghost.type === 'REAPER' ? 0.7 : (seesPlayer ? 0.5 : 0.2) });
+                const maxTrail = ghost.type === 'REAPER' ? 8 : (seesPlayer ? 10 : 5);
+                while (ghost.trail.length > maxTrail) ghost.trail.shift();
+                ctx.save();
+                for (let j = 0; j < ghost.trail.length; j++) {
+                    const point = ghost.trail[j];
+                    ctx.globalAlpha = (j / ghost.trail.length) * (ghost.type === 'REAPER' ? 0.5 : point.alpha);
+                    ctx.fillStyle = ghost.type === 'REAPER' ? '#8b0000' : '#ff3300';
+                    ctx.shadowColor = ghost.type === 'REAPER' ? '#ff0000' : '#ff3300';
+                    ctx.shadowBlur = ghost.type === 'REAPER' ? 30 : 15;
+                    ctx.beginPath();
+                    ctx.arc(point.x, point.y, ghost.size / (ghost.type === 'REAPER' ? 2.5 : 3), 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
             ctx.save();
             ctx.globalAlpha = alpha;
             ctx.shadowColor = ghost.type === 'REAPER' ? '#b20b16'
                 : ghost.type === 'OBSERVER' ? '#b9d8ff' : '#6e9a80';
             ctx.shadowBlur = ghost.type === 'REAPER' ? 28 : 15;
-            ctx.drawImage(sprite, ghost.x - drawWidth / 2, ghostY - drawHeight / 2, drawWidth, drawHeight);
+            // Берём только один кадр из полосы, а не растягиваем всю полосу целиком.
+            ctx.drawImage(
+                sprite,
+                frameIndex * frameWidth, 0, frameWidth, sprite.naturalHeight,
+                ghost.x - drawWidth / 2, ghostY - drawHeight / 2, drawWidth, drawHeight
+            );
             ctx.restore();
         } else {
         // ========== 1. НАБЛЮДАТЕЛЬ ==========
