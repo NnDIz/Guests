@@ -62,34 +62,66 @@ function drawPlayer() {
 function drawGhosts() {
     const t = performance.now() / 1000;
     for (const g of enemies) {
-        const reaper = g.type === 'REAPER', s = g.size * (reaper ? 1.7 : 1.4);
+        const reaper = g.type === 'REAPER';
         const sway = Math.sin(t * 2 + g.spawnTime) * 3;
         const jerk = Math.random() < 0.03 ? (Math.random() - 0.5) * 14 : 0;
+        const sprite = typeof ghostSprites !== 'undefined' ? ghostSprites[g.type] : null;
+
         ctx.save();
         ctx.translate(g.x + jerk, g.y + sway);
-        const body = ctx.createLinearGradient(0, -s, 0, s);
-        body.addColorStop(0, reaper ? '#2a0505' : g.type === 'WANDERER' ? '#6d6a63' : '#dfe6ea');
-        body.addColorStop(1, '#0000');
-        ctx.fillStyle = body; ctx.shadowColor = reaper ? '#900' : '#aab'; ctx.shadowBlur = 16;
-        ctx.beginPath();
-        ctx.moveTo(-s * 0.45, s);
-        ctx.quadraticCurveTo(-s * 0.55, -s * 0.2, 0, -s * 0.3);
-        ctx.quadraticCurveTo(s * 0.55, -s * 0.2, s * 0.45, s);
-        for (let i = 3; i >= -3; i--) ctx.lineTo(i * s * 0.14, s * (0.55 + 0.3 * Math.abs(Math.sin(t * 3 + i * 2))));
-        ctx.fill();
-        ctx.strokeStyle = body; ctx.lineWidth = 3;
-        for (const side of [-1, 1]) {
-            ctx.beginPath(); ctx.moveTo(side * s * 0.3, 0);
-            ctx.quadraticCurveTo(side * s * 0.9, s * 0.1, side * s * (reaper ? 0.8 : 0.55), s * 0.8 + sway);
-            ctx.stroke();
+
+        if (sprite && sprite.complete && sprite.naturalWidth > 0) {
+            // Uploaded assets are 8-frame horizontal sprite sheets (1504 x 180).
+            const frameCount = 8;
+            const frameWidth = sprite.naturalWidth / frameCount;
+            const frameIndex = Math.floor(t * 8 + (g.spawnTime || 0)) % frameCount;
+            const drawHeight = g.size * (reaper ? 3.8 : 3.2);
+            const drawWidth = drawHeight * frameWidth / sprite.naturalHeight;
+
+            ctx.globalAlpha = g.type === 'OBSERVER'
+                ? 0.78 + Math.sin(t * 2 + g.spawnTime) * 0.1
+                : g.type === 'WANDERER' ? 0.94 : 1;
+            ctx.shadowColor = reaper ? '#b20b16' : g.type === 'OBSERVER' ? '#b9d8ff' : '#6e9a80';
+            ctx.shadowBlur = reaper ? 28 : 15;
+            ctx.drawImage(
+                sprite,
+                frameIndex * frameWidth, 0, frameWidth, sprite.naturalHeight,
+                -drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight
+            );
+        } else {
+            // Procedural fallback remains available if an image cannot be loaded.
+            const s = g.size * (reaper ? 1.7 : 1.4);
+            const body = ctx.createLinearGradient(0, -s, 0, s);
+            body.addColorStop(0, reaper ? '#2a0505' : g.type === 'WANDERER' ? '#6d6a63' : '#dfe6ea');
+            body.addColorStop(1, '#0000');
+            ctx.fillStyle = body; ctx.shadowColor = reaper ? '#900' : '#aab'; ctx.shadowBlur = 16;
+            ctx.beginPath();
+            ctx.moveTo(-s * 0.45, s);
+            ctx.quadraticCurveTo(-s * 0.55, -s * 0.2, 0, -s * 0.3);
+            ctx.quadraticCurveTo(s * 0.55, -s * 0.2, s * 0.45, s);
+            for (let i = 3; i >= -3; i--) ctx.lineTo(i * s * 0.14, s * (0.55 + 0.3 * Math.abs(Math.sin(t * 3 + i * 2))));
+            ctx.fill();
+            ctx.strokeStyle = body; ctx.lineWidth = 3;
+            for (const side of [-1, 1]) {
+                ctx.beginPath(); ctx.moveTo(side * s * 0.3, 0);
+                ctx.quadraticCurveTo(side * s * 0.9, s * 0.1, side * s * (reaper ? 0.8 : 0.55), s * 0.8 + sway);
+                ctx.stroke();
+            }
+            ctx.fillStyle = reaper ? '#b9aca0' : '#d8d5cc';
+            ctx.beginPath(); ctx.ellipse(0, -s * 0.5, s * 0.27, s * 0.38, sway * 0.03, 0, 7); ctx.fill();
+            ctx.shadowBlur = 0; ctx.fillStyle = '#050000';
+            for (const [x, y, a, b] of [[-0.11, -0.58, 0.08, 0.1], [0.11, -0.58, 0.08, 0.1], [0, -0.3, 0.08, reaper ? 0.17 : 0.11]]) {
+                ctx.beginPath(); ctx.ellipse(x * s, y * s, a * s, b * s, 0, 0, 7); ctx.fill();
+            }
         }
-        ctx.fillStyle = reaper ? '#b9aca0' : '#d8d5cc';
-        ctx.beginPath(); ctx.ellipse(0, -s * 0.5, s * 0.27, s * 0.38, sway * 0.03, 0, 7); ctx.fill();
-        ctx.shadowBlur = 0; ctx.fillStyle = '#050000';
-        for (const [x, y, a, b] of [[-0.11, -0.58, 0.08, 0.1], [0.11, -0.58, 0.08, 0.1], [0, -0.3, 0.08, reaper ? 0.17 : 0.11]]) {
-            ctx.beginPath(); ctx.ellipse(x * s, y * s, a * s, b * s, 0, 0, 7); ctx.fill();
+
+        if (g.killProgress > 0) {
+            const s = g.size * (reaper ? 1.7 : 1.4);
+            ctx.shadowBlur = 0;
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = '#e8d9a0';
+            ctx.fillRect(-s / 2, -s - 8, s * (1 - g.killProgress / g.killTime), 3);
         }
-        if (g.killProgress > 0) { ctx.fillStyle = '#e8d9a0'; ctx.fillRect(-s / 2, -s - 8, s * (1 - g.killProgress / g.killTime), 3); }
         ctx.restore();
     }
 }

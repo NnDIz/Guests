@@ -129,3 +129,14 @@ test('ghost sprite sheets are present and rendered as animated 8-frame strips', 
     assert.match(logic, /ghostSprites\.WANDERER\.src/);
     assert.match(logic, /ghostSprites\.REAPER\.src/);
 });
+
+
+test('the final drawGhosts override in game-fx uses animated ghost sprites', () => {
+    const fx = read('game-fx.js');
+    const start = fx.lastIndexOf('function drawGhosts()');
+    assert.notEqual(start, -1, 'game-fx.js must define the final drawGhosts function');
+    const draw = fx.slice(start, fx.indexOf('\nfunction ', start + 1) === -1 ? fx.length : fx.indexOf('\nfunction ', start + 1));
+    assert.match(draw, /ghostSprites\[g\.type\]/);
+    assert.match(draw, /const frameCount = 8/);
+    assert.match(draw, /ctx\.drawImage\(/);
+});
